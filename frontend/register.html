@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Register — CampusCart</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           CAMPUSCART REGISTER PAGE
+           ===================================================== */
+
+        .auth-body {
+
+            min-height: 100vh;
+
+            margin: 0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px 15px;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #dbeafe,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #ede9fe,
+                    transparent 35%
+                ),
+                #f8fafc;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .auth-card {
+
+            width: 100%;
+
+            max-width: 440px;
+
+            background: white;
+
+            padding: 35px;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(15, 23, 42, 0.12);
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           BRAND
+           ===================================================== */
+
+        .brand {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            text-decoration: none;
+
+            color: #111827;
+
+            font-weight: 800;
+
+            font-size: 24px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .brand-icon {
+
+            font-size: 32px;
+        }
+
+
+        .brand span span {
+
+            color: #2563eb;
+        }
+
+
+        .brand small {
+
+            display: block;
+
+            font-size: 9px;
+
+            letter-spacing: 2px;
+
+            color: #64748b;
+
+            margin-top: 2px;
+        }
+
+
+        /* =====================================================
+           HEADING
+           ===================================================== */
+
+        .auth-card h1 {
+
+            margin: 10px 0 8px;
+
+            font-size: 30px;
+
+            color: #111827;
+        }
+
+
+        .auth-card > p {
+
+            color: #64748b;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =====================================================
+           INPUTS
+           ===================================================== */
+
+        .auth-card input {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding: 14px 16px;
+
+            margin-bottom: 15px;
+
+            border:
+                1px solid #dbe2ea;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+
+        .auth-card input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, 0.10);
+        }
+
+
+        /* =====================================================
+           PASSWORD
+           ===================================================== */
+
+        .password-wrapper {
+
+            position: relative;
+
+            width: 100%;
+
+            margin-bottom: 15px;
+        }
+
+
+        .password-wrapper input {
+
+            width: 100%;
+
+            padding-right: 52px;
+
+            margin-bottom: 0;
+        }
+
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            padding: 5px;
+
+            line-height: 1;
+        }
+
+
+        .password-toggle:hover {
+
+            transform:
+                translateY(-50%)
+                scale(1.1);
+        }
+
+
+        /* =====================================================
+           REGISTER BUTTON
+           ===================================================== */
+
+        .register-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+
+        .register-btn:hover {
+
+            background: #1d4ed8;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .register-btn:disabled {
+
+            background: #93c5fd;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+           ===================================================== */
+
+        .message {
+
+            display: none;
+
+            margin: 15px 0;
+
+            padding: 12px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            text-align: left;
+        }
+
+
+        .message.error {
+
+            display: block;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border:
+                1px solid #fecaca;
+        }
+
+
+        .message.success {
+
+            display: block;
+
+            background: #f0fdf4;
+
+            color: #15803d;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+
+        /* =====================================================
+           LOGIN LINK
+           ===================================================== */
+
+        .auth-links {
+
+            margin-top: 22px;
+
+            font-size: 14px;
+
+            color: #64748b;
+        }
+
+
+        .auth-links a {
+
+            color: #2563eb;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+
+        .auth-links a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           INFO
+           ===================================================== */
+
+        .register-info {
+
+            margin-top: 20px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #1e40af;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 480px) {
+
+            .auth-card {
+
+                padding: 25px 20px;
+            }
+
+
+            .auth-card h1 {
+
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body class="auth-body">
+
+
+    <div class="auth-card">
+
+
+        <!-- =================================================
+             BRAND
+             ================================================= -->
+
+        <a
+            class="brand center"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+                🎓
+            </span>
+
+            <span>
+
+                Campus<span>Cart</span>
+
+                <small>
+                    BUY • SELL • CONNECT
+                </small>
+
+            </span>
+
+        </a>
+
+
+        <!-- =================================================
+             HEADING
+             ================================================= -->
+
+        <h1>
+            Create account 🎓
+        </h1>
+
+
+        <p>
+            Join your college marketplace.
+        </p>
+
+
+        <!-- =================================================
+             REGISTER FORM
+             ================================================= -->
+
+        <form id="registerForm">
+
+
+            <!-- NAME -->
+
+            <input
+                id="regName"
+                type="text"
+                placeholder="Full name"
+                autocomplete="name"
+                required
+            >
+
+
+            <!-- EMAIL -->
+
+            <input
+                id="regEmail"
+                type="email"
+                placeholder="College email"
+                autocomplete="email"
+                required
+            >
+
+
+            <!-- STUDENT ID -->
+
+            <input
+                id="regStudent"
+                type="text"
+                placeholder="Student ID"
+                required
+            >
+
+
+            <!-- COLLEGE -->
+
+            <input
+                id="regCollege"
+                type="text"
+                placeholder="College name"
+                value="VIT Bibwewadi Campus"
+                required
+            >
+
+
+            <!-- PASSWORD -->
+
+            <div class="password-wrapper">
+
+                <input
+                    id="regPassword"
+                    type="password"
+                    placeholder="Create password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="password-toggle"
+                    onclick="togglePasswordVisibility()"
+                    aria-label="Show password"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="password-wrapper">
+
+                <input
+                    id="regConfirmPassword"
+                    type="password"
+                    placeholder="Confirm password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="toggleConfirmPassword"
+                    class="password-toggle"
+                    onclick="toggleConfirmPasswordVisibility()"
+                    aria-label="Show confirm password"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="registerMessage"
+                class="message"
+            ></div>
+
+
+            <!-- REGISTER BUTTON -->
+
+            <button
+                id="registerButton"
+                type="submit"
+                class="register-btn"
+            >
+                Create Account
+            </button>
+
+
+        </form>
+
+
+        <!-- =================================================
+             LOGIN
+             ================================================= -->
+
+        <div class="auth-links">
+
+            Already registered?
+
+            <a href="login.html">
+                Login
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             INFO
+             ================================================= -->
+
+        <div class="register-info">
+
+            🎓 Create your student account to
+            buy and sell products on CampusCart.
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        const API_URL =
+            "http://localhost:8080/api";
+
+
+        const registerForm =
+            document.getElementById(
+                "registerForm"
+            );
+
+
+        const registerMessage =
+            document.getElementById(
+                "registerMessage"
+            );
+
+
+        const registerButton =
+            document.getElementById(
+                "registerButton"
+            );
+
+
+        /* =====================================================
+           SHOW MESSAGE
+           ===================================================== */
+
+        function showRegisterMessage(
+            message,
+            type
+        ) {
+
+            registerMessage.textContent =
+                message;
+
+            registerMessage.className =
+                "message " + type;
+        }
+
+
+        /* =====================================================
+           PASSWORD SHOW / HIDE
+           ===================================================== */
+
+        function togglePasswordVisibility() {
+
+            const password =
+                document.getElementById(
+                    "regPassword"
+                );
+
+            const button =
+                document.getElementById(
+                    "togglePassword"
+                );
+
+
+            if (
+                password.type ===
+                "password"
+            ) {
+
+                password.type =
+                    "text";
+
+                button.textContent =
+                    "🙈";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Hide password"
+                );
+
+            } else {
+
+                password.type =
+                    "password";
+
+                button.textContent =
+                    "👁️";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Show password"
+                );
+            }
+        }
+
+
+        /* =====================================================
+           CONFIRM PASSWORD SHOW / HIDE
+           ===================================================== */
+
+        function toggleConfirmPasswordVisibility() {
+
+            const password =
+                document.getElementById(
+                    "regConfirmPassword"
+                );
+
+            const button =
+                document.getElementById(
+                    "toggleConfirmPassword"
+                );
+
+
+            if (
+                password.type ===
+                "password"
+            ) {
+
+                password.type =
+                    "text";
+
+                button.textContent =
+                    "🙈";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Hide confirm password"
+                );
+
+            } else {
+
+                password.type =
+                    "password";
+
+                button.textContent =
+                    "👁️";
+
+                button.setAttribute(
+                    "aria-label",
+                    "Show confirm password"
+                );
+            }
+        }
+
+
+        /* =====================================================
+           REGISTER
+           ===================================================== */
+
+        registerForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document
+                    .getElementById(
+                        "regName"
+                    )
+                    .value
+                    .trim();
+
+
+                const email =
+                    document
+                    .getElementById(
+                        "regEmail"
+                    )
+                    .value
+                    .trim();
+
+
+                const studentId =
+                    document
+                    .getElementById(
+                        "regStudent"
+                    )
+                    .value
+                    .trim();
+
+
+                const collegeName =
+                    document
+                    .getElementById(
+                        "regCollege"
+                    )
+                    .value
+                    .trim();
+
+
+                const password =
+                    document
+                    .getElementById(
+                        "regPassword"
+                    )
+                    .value;
+
+
+                const confirmPassword =
+                    document
+                    .getElementById(
+                        "regConfirmPassword"
+                    )
+                    .value;
+
+
+                /* =============================================
+                   BASIC VALIDATION
+                   ============================================= */
+
+                if (
+                    !name ||
+                    !email ||
+                    !studentId ||
+                    !collegeName ||
+                    !password ||
+                    !confirmPassword
+                ) {
+
+                    showRegisterMessage(
+                        "Please fill all the fields.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                /* =============================================
+                   PASSWORD MATCH
+                   ============================================= */
+
+                if (
+                    password !==
+                    confirmPassword
+                ) {
+
+                    showRegisterMessage(
+                        "Passwords do not match.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                /* =============================================
+                   PASSWORD LENGTH
+                   ============================================= */
+
+                if (
+                    password.length < 6
+                ) {
+
+                    showRegisterMessage(
+                        "Password must contain at least 6 characters.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                /* =============================================
+                   LOADING
+                   ============================================= */
+
+                registerButton.disabled =
+                    true;
+
+                registerButton.textContent =
+                    "Creating Account...";
+
+                registerMessage.className =
+                    "message";
+
+
+                try {
+
+                    /* =========================================
+                       SEND DATA TO JAVA BACKEND
+                       ========================================= */
+
+                    const response =
+                        await fetch(
+                            API_URL +
+                            "/register",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+
+                                        name:
+                                            name,
+
+                                        email:
+                                            email,
+
+                                        password:
+                                            password,
+
+                                        studentId:
+                                            studentId,
+
+                                        collegeName:
+                                            collegeName
+                                    })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    /* =========================================
+                       REGISTRATION FAILED
+                       ========================================= */
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        showRegisterMessage(
+                            data.message ||
+                            "Account could not be created.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+
+                    /* =========================================
+                       SUCCESS
+                       ========================================= */
+
+                    showRegisterMessage(
+                        "Account created successfully! 🎉 Redirecting to login...",
+                        "success"
+                    );
+
+
+                    /* =========================================
+                       REDIRECT TO LOGIN
+                       ========================================= */
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "login.html";
+
+                        },
+                        1200
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Registration error:",
+                        error
+                    );
+
+
+                    showRegisterMessage(
+                        "Cannot connect to CampusCart server. Please start the Java backend.",
+                        "error"
+                    );
+
+
+                } finally {
+
+                    registerButton.disabled =
+                        false;
+
+                    registerButton.textContent =
+                        "Create Account";
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>
+

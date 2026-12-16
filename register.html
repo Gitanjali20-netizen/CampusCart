@@ -1,0 +1,593 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart - Register</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 30px;
+        }
+
+        .register-container {
+            width: 950px;
+            background: white;
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+
+            display: flex;
+        }
+
+
+        /* LEFT SIDE */
+
+        .register-left {
+            width: 40%;
+
+            background: linear-gradient(
+                135deg,
+                #5b5ce2,
+                #7c3aed
+            );
+
+            color: white;
+
+            padding: 50px 40px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+
+            margin-bottom: 40px;
+        }
+
+        .register-left h1 {
+            font-size: 36px;
+
+            margin-bottom: 20px;
+        }
+
+        .register-left p {
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            opacity: 0.9;
+        }
+
+        .benefits {
+            margin-top: 35px;
+        }
+
+        .benefit {
+            margin-bottom: 18px;
+
+            font-size: 15px;
+        }
+
+
+        /* RIGHT SIDE */
+
+        .register-right {
+            width: 60%;
+
+            padding: 45px 55px;
+        }
+
+        .register-right h2 {
+            font-size: 30px;
+
+            color: #222;
+
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* FORM */
+
+        .form-row {
+            display: flex;
+
+            gap: 15px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+
+            flex: 1;
+        }
+
+        .input-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: 600;
+
+            color: #333;
+
+            font-size: 14px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 9px;
+
+            font-size: 14px;
+
+            outline: none;
+
+            background: white;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: #5b5ce2;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(91, 92, 226, 0.1);
+        }
+
+
+        /* CHECKBOX */
+
+        .terms {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 8px;
+
+            font-size: 13px;
+
+            color: #666;
+
+            margin: 5px 0 20px;
+        }
+
+        .terms input {
+            margin-top: 2px;
+        }
+
+        .terms a {
+            color: #5b5ce2;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        /* REGISTER BUTTON */
+
+        .register-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #5b5ce2;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: #4849c7;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* LOGIN */
+
+        .login-text {
+            text-align: center;
+
+            margin-top: 20px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+        .login-text a {
+            color: #5b5ce2;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .back-home {
+            text-align: center;
+
+            margin-top: 15px;
+        }
+
+        .back-home a {
+            color: #555;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .register-container {
+                width: 95%;
+
+                flex-direction: column;
+            }
+
+            .register-left {
+                width: 100%;
+
+                padding: 35px;
+            }
+
+            .register-left h1 {
+                font-size: 30px;
+            }
+
+            .benefits {
+                display: none;
+            }
+
+            .register-right {
+                width: 100%;
+
+                padding: 35px 25px;
+            }
+
+            .form-row {
+                flex-direction: column;
+
+                gap: 0;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <div class="register-container">
+
+
+        <!-- LEFT -->
+
+        <div class="register-left">
+
+            <div class="logo">
+                🛒 CampusCart
+            </div>
+
+            <h1>
+                Join Your Campus!
+            </h1>
+
+            <p>
+                Create your CampusCart account and
+                start buying and selling products
+                within your college community.
+            </p>
+
+
+            <div class="benefits">
+
+                <div class="benefit">
+                    ✓ College Student Marketplace
+                </div>
+
+                <div class="benefit">
+                    ✓ Verified Student Accounts
+                </div>
+
+                <div class="benefit">
+                    ✓ Buy at Student-Friendly Prices
+                </div>
+
+                <div class="benefit">
+                    ✓ Sell Your Unused Products
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RIGHT -->
+
+        <div class="register-right">
+
+            <h2>
+                Create Account
+            </h2>
+
+            <p class="subtitle">
+                Register as a CampusCart student
+            </p>
+
+
+            <form onsubmit="registerUser(event)">
+
+
+                <!-- NAME -->
+
+                <div class="form-row">
+
+                    <div class="input-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Student ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="studentId"
+                            placeholder="e.g. CS2026001"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COLLEGE -->
+
+                <div class="input-group">
+
+                    <label>
+                        College Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter your college name"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label>
+                        College Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="student@college.edu"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-row">
+
+                    <div class="input-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input-group">
+
+                        <label>
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            placeholder="Confirm password"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- TERMS -->
+
+                <label class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <span>
+                        I agree to the
+                        <a href="#">
+                            CampusCart Terms & Conditions
+                        </a>
+                    </span>
+
+                </label>
+
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="register-btn"
+                >
+                    Create Account
+                </button>
+
+
+            </form>
+
+
+
+            <div class="login-text">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </div>
+
+
+            <div class="back-home">
+
+                <a href="index.html">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        function registerUser(event) {
+
+            event.preventDefault();
+
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+
+            if (password !== confirmPassword) {
+
+                alert(
+                    "Passwords do not match! ❌"
+                );
+
+                return;
+            }
+
+
+            alert(
+                "Account created successfully! 🎉"
+            );
+
+
+            // After registration,
+            // go to Login page
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
+```

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart - Product Details</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7fb;
+            color: #222;
+        }
+
+        nav {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b5ce2;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #5b5ce2;
+        }
+
+        .breadcrumb {
+            padding: 25px 7%;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #5b5ce2;
+            text-decoration: none;
+        }
+
+        .product-container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .image-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-image {
+            height: 400px;
+            background: #f0efff;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 130px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 20px;
+        }
+
+        .condition {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #e7f8ed;
+            color: #168344;
+            padding: 7px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .thumbnail-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .thumbnail {
+            width: 75px;
+            height: 65px;
+            background: #f0efff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .details-section {
+            padding-top: 10px;
+        }
+
+        .category {
+            color: #5b5ce2;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .details-section h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .rating {
+            color: #f59e0b;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #5b5ce2;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            background: #f7f7fb;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .info-row span:first-child {
+            color: #777;
+        }
+
+        .info-row span:last-child {
+            font-weight: 600;
+        }
+
+        .seller-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .seller-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #e5e4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .seller-info h4 {
+            margin-bottom: 4px;
+        }
+
+        .seller-info p {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .add-cart,
+        .buy-now {
+            flex: 1;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-cart {
+            background: white;
+            border: 2px solid #5b5ce2;
+            color: #5b5ce2;
+        }
+
+        .buy-now {
+            background: #5b5ce2;
+            border: 2px solid #5b5ce2;
+            color: white;
+        }
+
+        .add-cart:hover {
+            background: #f0efff;
+        }
+
+        .buy-now:hover {
+            background: #4849c7;
+        }
+
+        .safety {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eefbf3;
+            border-radius: 10px;
+            color: #287a4a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* REVIEWS */
+
+        .reviews-section {
+            width: 86%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            background: white;
+            padding: 35px 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .reviews-section h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .review-summary {
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .review-form {
+            background: #f7f7fb;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 30px;
+        }
+
+        .review-form h3 {
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .star-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .star-selector span {
+            font-size: 32px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .star-selector span.active {
+            color: #f59e0b;
+        }
+
+        .review-form textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            resize: vertical;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .review-form textarea:focus {
+            border-color: #5b5ce2;
+        }
+
+        .submit-review {
+            background: #5b5ce2;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-review:hover {
+            background: #4849c7;
+        }
+
+        .submit-review:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .review-message {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .review-card {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .review-card:last-child {
+            border-bottom: none;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .review-stars {
+            color: #f59e0b;
+            font-size: 15px;
+        }
+
+        .review-comment {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .no-reviews {
+            color: #888;
+            padding: 20px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            nav ul {
+                display: none;
+            }
+
+            .product-container {
+                grid-template-columns: 1fr;
+                width: 92%;
+                padding: 25px;
+                gap: 30px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .details-section h1 {
+                font-size: 28px;
+            }
+
+            .reviews-section {
+                width: 92%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🛒 CampusCart</div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        &nbsp; / &nbsp;
+        <a href="products.html">Products</a>
+        &nbsp; / &nbsp;
+        <span id="breadcrumbName">Product Details</span>
+    </div>
+
+    <main class="product-container">
+
+        <section class="image-section">
+            <div class="main-image" id="mainImage">
+                <span class="condition" id="conditionBadge">Loading...</span>
+                📦
+            </div>
+
+            <div class="thumbnail-row">
+                <div class="thumbnail">📦</div>
+                <div class="thumbnail">🔧</div>
+                <div class="thumbnail">💡</div>
+                <div class="thumbnail">🔌</div>
+            </div>
+        </section>
+
+        <section class="details-section">
+
+            <div class="category" id="productCategory">Loading...</div>
+
+            <h1 id="productName">Loading product...</h1>
+
+            <div class="rating" id="productRating">
+                ⭐ No ratings yet
+            </div>
+
+            <div class="price" id="productPrice">₹0</div>
+
+            <p class="description" id="productDescription">
+                Loading product information...
+            </p>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span>Condition</span>
+                    <span id="productCondition">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Category</span>
+                    <span id="infoCategory">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Product ID</span>
+                    <span id="infoProductId">-</span>
+                </div>
+
+                <div class="info-row">
+                    <span>Campus</span>
+                    <span>Your College</span>
+                </div>
+            </div>
+
+            <div class="seller-box">
+                <div class="seller-avatar">👨‍🎓</div>
+
+                <div class="seller-info">
+                    <h4 id="sellerName">Seller</h4>
+                    <p>CampusCart Student Seller ✓</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="add-cart" onclick="addToCart()">
+                    🛒 Add to Cart
+                </button>
+
+                <button class="buy-now" onclick="buyNow()">
+                    Buy Now
+                </button>
+            </div>
+
+            <div class="safety">
+                🛡️ <strong>CampusCart Safety:</strong>
+                Meet the seller at a safe campus location and verify
+                the product before completing the transaction.
+            </div>
+
+        </section>
+    </main>
+
+    <!-- REVIEWS SECTION -->
+
+    <section class="reviews-section">
+
+        <h2>Customer Reviews</h2>
+
+        <div class="review-summary" id="reviewSummary">
+            Loading reviews...
+        </div>
+
+        <div class="review-form">
+
+            <h3>Write a Review</h3>
+
+            <p style="font-size:14px; margin-bottom:12px; color:#666;">
+                Select your rating:
+            </p>
+
+            <div class="star-selector" id="starSelector">
+                <span data-rating="1">★</span>
+                <span data-rating="2">★</span>
+                <span data-rating="3">★</span>
+                <span data-rating="4">★</span>
+                <span data-rating="5">★</span>
+            </div>
+
+            <textarea
+                id="reviewComment"
+                placeholder="Share your experience with this product..."
+            ></textarea>
+
+            <button
+                class="submit-review"
+                id="submitReviewButton"
+                onclick="submitReview()"
+            >
+                Submit Review
+            </button>
+
+            <div class="review-message" id="reviewMessage"></div>
+
+        </div>
+
+        <div id="reviewsList">
+            <p class="no-reviews">Loading reviews...</p>
+        </div>
+
+    </section>
+
+    <script>
+        const API_BASE = "http://localhost:8080/api";
+
+        let currentProduct = null;
+        let selectedRating = 0;
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = params.get("id");
+
+        // ================= PRODUCT DETAILS =================
+
+        async function loadProduct() {
+
+            if (!productId) {
+                document.getElementById("productName").textContent =
+                    "Product ID missing";
+
+                document.getElementById("productDescription").textContent =
+                    "Please open this page from the Products page.";
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/products/${encodeURIComponent(productId)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Product could not be loaded.");
+                }
+
+                let data = await response.json();
+
+                currentProduct = data.product || data;
+
+                const name =
+                    currentProduct.name ||
+                    currentProduct.productName ||
+                    "Product";
+
+                const category = currentProduct.category || "Other";
+
+                const condition = currentProduct.condition || "Not specified";
+
+                const price = currentProduct.price || 0;
+
+                document.getElementById("productName").textContent = name;
+                document.getElementById("breadcrumbName").textContent = name;
+                document.getElementById("productCategory").textContent = category;
+                document.getElementById("infoCategory").textContent = category;
+                document.getElementById("productCondition").textContent = condition;
+                document.getElementById("conditionBadge").textContent = condition;
+                document.getElementById("productPrice").textContent =
+                    "₹" + Number(price).toLocaleString("en-IN");
+
+                document.getElementById("infoProductId").textContent =
+                    currentProduct.productId || currentProduct.id || productId;
+
+                document.getElementById("productDescription").textContent =
+                    currentProduct.description || "No description available.";
+
+                document.getElementById("sellerName").textContent =
+                    currentProduct.sellerName ||
+                    currentProduct.seller ||
+                    "CampusCart Seller";
+
+                const imageUrl =
+                    currentProduct.imageUrl ||
+                    currentProduct.image_url ||
+                    currentProduct.image;
+
+                if (imageUrl) {
+                    document.getElementById("mainImage").innerHTML =
+                        `<span class="condition" id="conditionBadge">${escapeHTML(condition)}</span>
+                         <img src="${escapeHTML(imageUrl)}"
+                         alt="${escapeHTML(name)}"
+                         onerror="this.style.display='none'; this.parentElement.insertAdjacentText('beforeend','📦');">`;
+                }
+
+            } catch (error) {
+
+                console.error("Product loading error:", error);
+
+                document.getElementById("productName").textContent =
+                    "Unable to load product";
+
+                document.getElementById("productDescription").textContent =
+                    "Please check that the CampusCart backend server is running.";
+
+            }
+        }
+
+        // ================= HTML ESCAPING =================
+
+        function escapeHTML(value) {
+
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                };
+
+                return entities[char];
+
+            });
+        }
+
+        // ================= STAR SELECTION =================
+
+        document.querySelectorAll("#starSelector span").forEach(star => {
+
+            star.addEventListener("click", function() {
+
+                selectedRating = Number(this.dataset.rating);
+
+                updateStars();
+
+            });
+
+        });
+
+        function updateStars() {
+
+            document.querySelectorAll("#starSelector span").forEach(star => {
+
+                const rating = Number(star.dataset.rating);
+
+                star.classList.toggle(
+                    "active",
+                    rating <= selectedRating
+                );
+
+            });
+
+        }
+
+        // ================= SUBMIT REVIEW =================
+
+        async function submitReview() {
+
+            const message = document.getElementById("reviewMessage");
+            const button = document.getElementById("submitReviewButton");
+
+            message.style.color = "#d93025";
+
+            if (!productId) {
+                message.textContent = "Product ID is missing.";
+                return;
+            }
+
+            const storedUser = localStorage.getItem("campusCartUser");
+
+            if (!storedUser) {
+                message.textContent = "Please login before submitting a review.";
+                return;
+            }
+
+            let user;
+
+            try {
+                user = JSON.parse(storedUser);
+            } catch (error) {
+                message.textContent = "Login information is invalid. Please login again.";
+                return;
+            }
+
+            const userId = Number(user.userId);
+
+            if (!userId) {
+                message.textContent = "User ID not found. Please login again.";
+                return;
+            }
+
+            if (selectedRating < 1 || selectedRating > 5) {
+                message.textContent = "Please select a star rating.";
+                return;
+            }
+
+            const comment = document
+                .getElementById("reviewComment")
+                .value.trim();
+
+            if (!comment) {
+                message.textContent = "Please write your review.";
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = "Submitting...";
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/products/${encodeURIComponent(productId)}/reviews`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            userId: userId,
+                            rating: selectedRating,
+                            comment: comment
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok || result.success === false) {
+                    throw new Error(
+                        result.message || "Review submission failed."
+                    );
+                }
+
+                message.style.color = "#168344";
+                message.textContent = "Your review was submitted successfully!";
+
+                document.getElementById("reviewComment").value = "";
+
+                selectedRating = 0;
+                updateStars();
+
+                await loadReviews();
+
+            } catch (error) {
+
+                console.error("Review submission error:", error);
+
+                message.style.color = "#d93025";
+                message.textContent = error.message ||
+                    "Unable to submit review. Please try again.";
+
+            } finally {
+
+                button.disabled = false;
+                button.textContent = "Submit Review";
+
+            }
+        }
+
+        // ================= LOAD REVIEWS =================
+
+        async function loadReviews() {
+
+            const reviewsList = document.getElementById("reviewsList");
+            const summary = document.getElementById("reviewSummary");
+
+            try {
+
+                const response = await fetch(
+                    `${API_BASE}/products/${encodeURIComponent(productId)}/reviews`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Could not load reviews.");
+                }
+
+                const reviews = await response.json();
+
+                if (!Array.isArray(reviews) || reviews.length === 0) {
+
+                    summary.textContent = "No ratings yet";
+
+                    document.getElementById("productRating").textContent =
+                        "⭐ No ratings yet";
+
+                    reviewsList.innerHTML =
+                        '<p class="no-reviews">No reviews added for this product yet. Be the first to review!</p>';
+
+                    return;
+                }
+
+                const totalRating = reviews.reduce(
+                    (total, review) => total + Number(review.rating || 0),
+                    0
+                );
+
+                const averageRating = totalRating / reviews.length;
+
+                summary.textContent =
+                    `⭐ ${averageRating.toFixed(1)} out of 5 • ${reviews.length} Reviews`;
+
+                document.getElementById("productRating").textContent =
+                    `⭐ ${averageRating.toFixed(1)} • ${reviews.length} Reviews`;
+
+                reviewsList.innerHTML = reviews.map(review => {
+
+                    const reviewer =
+                        review.userName || "CampusCart User";
+
+                    const rating = Math.max(
+                        0,
+                        Math.min(5, Number(review.rating) || 0)
+                    );
+
+                    const stars =
+                        "★".repeat(rating) +
+                        "☆".repeat(5 - rating);
+
+                    return `
+                        <div class="review-card">
+
+                            <div class="review-top">
+
+                                <div class="reviewer-name">
+                                    ${escapeHTML(reviewer)}
+                                </div>
+
+                                <div class="review-stars">
+                                    ${stars}
+                                </div>
+
+                            </div>
+
+                            <p class="review-comment">
+                                ${escapeHTML(review.comment || "")}
+                            </p>
+
+                        </div>
+                    `;
+
+                }).join("");
+
+            } catch (error) {
+
+                console.error("Reviews loading error:", error);
+
+                summary.textContent = "Unable to load reviews.";
+
+                reviewsList.innerHTML =
+                    '<p class="no-reviews">Could not load reviews. Please try again.</p>';
+
+            }
+        }
+
+        // ================= CART =================
+
+        function addToCart() {
+
+            alert("Product added to cart! 🛒");
+
+        }
+
+        function buyNow() {
+
+            if (!localStorage.getItem("campusCartUser")) {
+
+                alert("Please login to continue with your purchase.");
+
+                window.location.href = "login.html";
+
+                return;
+            }
+
+            alert("Please continue to the checkout page.");
+
+        }
+
+        // ================= INITIALIZATION =================
+
+        async function initializePage() {
+
+            await loadProduct();
+
+            await loadReviews();
+
+        }
+
+        initializePage();
+
+    </script>
+
+</body>
+</html>

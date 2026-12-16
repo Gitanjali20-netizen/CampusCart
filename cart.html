@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCart - My Cart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7fb;
+            color: #222;
+        }
+
+        nav {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b5ce2;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+        }
+
+        nav a:hover {
+            color: #5b5ce2;
+        }
+
+        .header {
+            padding: 50px 7% 25px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #777;
+        }
+
+        .cart-container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        .cart-items,
+        .summary {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .cart-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 12px;
+            background: #f0efff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 5px;
+        }
+
+        .item-details {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .item-details h3 {
+            font-size: 17px;
+            margin-bottom: 7px;
+        }
+
+        .item-details p {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .item-price {
+            color: #5b5ce2;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .quantity button {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: #f5f5f5;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .quantity span {
+            width: 35px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .remove {
+            border: none;
+            background: none;
+            color: #e05252;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .summary {
+            height: fit-content;
+        }
+
+        .summary h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+            margin-top: 18px;
+            color: #222;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #5b5ce2;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background: #4849c7;
+        }
+
+        .checkout-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .continue {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #5b5ce2;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px 20px;
+            display: none;
+        }
+
+        .empty-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #777;
+            margin-bottom: 20px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #5b5ce2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        /* CHECKOUT FORM */
+
+        .checkout-form {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 500;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .checkout-box {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            border-radius: 16px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .checkout-box h2 {
+            margin-bottom: 20px;
+        }
+
+        .checkout-box label {
+            display: block;
+            margin: 15px 0 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .checkout-box input,
+        .checkout-box select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .checkout-box input:focus,
+        .checkout-box select:focus {
+            border-color: #5b5ce2;
+        }
+
+        .checkout-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .confirm-btn,
+        .cancel-btn {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .confirm-btn {
+            background: #5b5ce2;
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #eee;
+            color: #333;
+        }
+
+        .order-message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #d93025;
+        }
+
+        @media (max-width: 800px) {
+            nav ul {
+                display: none;
+            }
+
+            .cart-container {
+                width: 92%;
+                grid-template-columns: 1fr;
+            }
+
+            .cart-item {
+                flex-wrap: wrap;
+            }
+
+            .summary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🛒 CampusCart</div>
+
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="sell.html">Sell</a></li>
+        <li><a href="login.html">Login</a></li>
+    </ul>
+</nav>
+
+<section class="header">
+    <h1>My Cart 🛒</h1>
+    <p>Review your selected campus products.</p>
+</section>
+
+<div class="cart-container">
+
+    <div class="cart-items">
+
+        <h2 class="cart-title">Cart Items</h2>
+
+        <div id="cartList">
+            <p>Loading cart...</p>
+        </div>
+
+        <div class="empty" id="emptyCart">
+            <div class="empty-icon">🛒</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any products yet.</p>
+            <a href="products.html" class="shop-btn">Explore Products</a>
+        </div>
+
+    </div>
+
+    <div class="summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Campus Delivery</span>
+            <span>Free</span>
+        </div>
+
+        <div class="summary-row">
+            <span>Platform Fee</span>
+            <span>₹0</span>
+        </div>
+
+        <div class="summary-row total">
+            <span>Total</span>
+            <span id="total">₹0</span>
+        </div>
+
+        <button class="checkout-btn" id="checkoutButton" onclick="checkout()">
+            Proceed to Checkout
+        </button>
+
+        <a href="products.html" class="continue">
+            ← Continue Shopping
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CHECKOUT MODAL -->
+
+<div class="checkout-form" id="checkoutModal">
+
+    <div class="checkout-box">
+
+        <h2>Complete Your Order 🛍️</h2>
+
+        <form id="orderForm">
+
+            <label for="phone">Mobile Number</label>
+            <input
+                type="tel"
+                id="phone"
+                placeholder="Enter your mobile number"
+                required
+                pattern="[0-9]{10}"
+                maxlength="10"
+            >
+
+            <label for="deliveryAddress">Delivery Location</label>
+
+            <select id="deliveryAddress" required>
+                <option value="">Select delivery location</option>
+                <option value="Boat Club, VIT Bibwewadi Campus">
+                    Boat Club, VIT Bibwewadi Campus
+                </option>
+                <option value="-2, VIT Bibwewadi Campus">
+                    -2, VIT Bibwewadi Campus
+                </option>
+            </select>
+
+            <label>Payment Method</label>
+            <input type="text" value="Cash on Delivery (COD)" readonly>
+
+            <div class="checkout-buttons">
+
+                <button type="button" class="cancel-btn" onclick="closeCheckout()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="confirm-btn" id="confirmButton">
+                    Place Order
+                </button>
+
+            </div>
+
+            <div class="order-message" id="orderMessage"></div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/api";
+
+    let cartItems = [];
+    let products = [];
+
+    // ================= CART STORAGE =================
+
+    function getCart() {
+
+        try {
+            const savedCart = JSON.parse(
+                localStorage.getItem("campusCart") || "[]"
+            );
+
+            return Array.isArray(savedCart) ? savedCart : [];
+
+        } catch (error) {
+            return [];
+        }
+    }
+
+    function saveCart() {
+        localStorage.setItem("campusCart", JSON.stringify(cartItems));
+    }
+
+    function getProductId(product) {
+        return Number(product.productId ?? product.id);
+    }
+
+    function getProductName(product) {
+        return product.name || product.productName || "CampusCart Product";
+    }
+
+    function getProductPrice(product) {
+        return Number(product.price || 0);
+    }
+
+    function getProductImage(product) {
+        return product.imageUrl || product.image_url || product.image || "";
+    }
+
+    function formatPrice(price) {
+        return "₹" + Number(price).toLocaleString("en-IN");
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    // ================= LOAD PRODUCTS =================
+
+    async function loadCart() {
+
+        cartItems = getCart();
+
+        try {
+
+            const response = await fetch(`${API_URL}/products`);
+
+            if (!response.ok) {
+                throw new Error("Could not load products.");
+            }
+
+            const data = await response.json();
+
+            products = Array.isArray(data)
+                ? data
+                : (data.products || []);
+
+            renderCart();
+
+        } catch (error) {
+
+            console.error("Cart loading error:", error);
+
+            document.getElementById("cartList").innerHTML =
+                '<p style="color:#d93025;">Unable to load products. Please check that the CampusCart server is running.</p>';
+
+        }
+    }
+
+    // ================= RENDER CART =================
+
+    function renderCart() {
+
+        const cartList = document.getElementById("cartList");
+        const emptyCart = document.getElementById("emptyCart");
+
+        let html = "";
+        let subtotal = 0;
+        let validItems = [];
+
+        cartItems.forEach(item => {
+
+            const id = Number(item.id ?? item.productId);
+            const qty = Number(item.qty ?? item.quantity ?? 1);
+
+            const product = products.find(p =>
+                getProductId(p) === id
+            );
+
+            if (!product || qty < 1) {
+                return;
+            }
+
+            validItems.push({
+                id: id,
+                qty: qty
+            });
+
+            const price = getProductPrice(product);
+            const itemTotal = price * qty;
+
+            subtotal += itemTotal;
+
+            const image = getProductImage(product);
+
+            const imageHTML = image
+                ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(getProductName(product))}" onerror="this.style.display='none';">`
+                : "📦";
+
+            html += `
+                <div class="cart-item">
+
+                    <div class="product-image">
+                        ${imageHTML}
+                    </div>
+
+                    <div class="item-details">
+
+                        <h3>${escapeHTML(getProductName(product))}</h3>
+
+                        <p>
+                            ${escapeHTML(product.category || "Product")}
+                            •
+                            ${escapeHTML(product.condition || "Available")}
+                        </p>
+
+                        <div class="item-price">
+                            ${formatPrice(price)}
+                        </div>
+
+                    </div>
+
+                    <div class="quantity">
+
+                        <button onclick="changeQuantity(${id}, -1)">−</button>
+
+                        <span>${qty}</span>
+
+                        <button onclick="changeQuantity(${id}, 1)">+</button>
+
+                    </div>
+
+                    <button class="remove" onclick="removeItem(${id})">
+                        Remove
+                    </button>
+
+                </div>
+            `;
+        });
+
+        cartItems = validItems;
+        saveCart();
+
+        cartList.innerHTML = html;
+
+        if (validItems.length === 0) {
+
+            cartList.style.display = "none";
+            emptyCart.style.display = "block";
+
+        } else {
+
+            cartList.style.display = "block";
+            emptyCart.style.display = "none";
+
+        }
+
+        document.getElementById("subtotal").textContent =
+            formatPrice(subtotal);
+
+        document.getElementById("total").textContent =
+            formatPrice(subtotal);
+
+        document.getElementById("checkoutButton").disabled =
+            validItems.length === 0;
+    }
+
+    // ================= CHANGE QUANTITY =================
+
+    function changeQuantity(id, change) {
+
+        const item = cartItems.find(
+            item => Number(item.id ?? item.productId) === Number(id)
+        );
+
+        if (!item) return;
+
+        const currentQty = Number(item.qty ?? item.quantity ?? 1);
+        const newQty = currentQty + change;
+
+        if (newQty < 1) return;
+
+        item.qty = newQty;
+        delete item.quantity;
+
+        saveCart();
+        renderCart();
+    }
+
+    // ================= REMOVE ITEM =================
+
+    function removeItem(id) {
+
+        cartItems = cartItems.filter(
+            item => Number(item.id ?? item.productId) !== Number(id)
+        );
+
+        saveCart();
+        renderCart();
+    }
+
+    // ================= LOGIN =================
+
+    function getLoggedInUser() {
+
+        const storedUser = localStorage.getItem("campusCartUser");
+
+        if (storedUser) {
+
+            try {
+                return JSON.parse(storedUser);
+            } catch (error) {
+                return null;
+            }
+        }
+
+        const oldUserId = localStorage.getItem("userId");
+
+        if (oldUserId) {
+            return {
+                userId: Number(oldUserId),
+                name: localStorage.getItem("userName") || ""
+            };
+        }
+
+        return null;
+    }
+
+    // ================= CHECKOUT =================
+
+    function checkout() {
+
+        if (cartItems.length === 0) {
+            alert("Your cart is empty.");
+            return;
+        }
+
+        const user = getLoggedInUser();
+
+        if (!user || !user.userId) {
+
+            alert("Please login to continue with checkout. 🔐");
+
+            window.location.href = "login.html";
+
+            return;
+        }
+
+        document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+    function closeCheckout() {
+        document.getElementById("checkoutModal").style.display = "none";
+    }
+
+    // ================= PLACE ORDER =================
+
+    document.getElementById("orderForm").addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const user = getLoggedInUser();
+
+        if (!user || !user.userId) {
+            alert("Please login again.");
+            window.location.href = "login.html";
+            return;
+        }
+
+        const phone = document.getElementById("phone").value.trim();
+
+        const deliveryAddress =
+            document.getElementById("deliveryAddress").value;
+
+        if (!/^[0-9]{10}$/.test(phone)) {
+            document.getElementById("orderMessage").textContent =
+                "Please enter a valid 10-digit mobile number.";
+            return;
+        }
+
+        if (!deliveryAddress) {
+            document.getElementById("orderMessage").textContent =
+                "Please select a delivery location.";
+            return;
+        }
+
+        const items = cartItems.map(item => ({
+            productId: Number(item.id ?? item.productId),
+            quantity: Number(item.qty ?? item.quantity ?? 1)
+        }));
+
+        const orderData = {
+            userId: Number(user.userId),
+            deliveryAddress: deliveryAddress,
+            phone: phone,
+            paymentMethod: "COD",
+            items: items
+        };
+
+        const confirmButton = document.getElementById("confirmButton");
+
+        confirmButton.disabled = true;
+        confirmButton.textContent = "Placing Order...";
+
+        try {
+
+            const response = await fetch(`${API_URL}/orders`, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(orderData)
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === false) {
+                throw new Error(result.message || "Order could not be placed.");
+            }
+
+            localStorage.removeItem("campusCart");
+
+            cartItems = [];
+
+            closeCheckout();
+
+            alert(
+                "🎉 Order Placed Successfully!\n\n" +
+                "Thank you for shopping with CampusCart.\n" +
+                "Payment Method: Cash on Delivery (COD)\n" +
+                "Delivery Location: " + deliveryAddress
+            );
+
+            await loadCart();
+
+        } catch (error) {
+
+            console.error("Order error:", error);
+
+            document.getElementById("orderMessage").textContent =
+                error.message || "Unable to place order. Please try again.";
+
+        } finally {
+
+            confirmButton.disabled = false;
+            confirmButton.textContent = "Place Order";
+
+        }
+
+    });
+
+    // ================= INITIALIZE =================
+
+    loadCart();
+
+</script>
+
+</body>
+</html>

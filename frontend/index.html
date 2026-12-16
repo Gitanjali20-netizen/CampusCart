@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart — Student Marketplace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="topbar">
+
+        <div class="nav wrap">
+
+            <a class="brand" href="index.html">
+                <span class="brand-icon">🎓</span>
+
+                <span>
+                    Campus<span>Cart</span>
+                    <small>BUY • SELL • CONNECT</small>
+                </span>
+            </a>
+
+            <div class="search">
+
+                <input id="globalSearch"
+                    placeholder="Search books, electronics, stationery, hostel items...">
+
+                <button onclick="searchProducts()">⌕</button>
+
+            </div>
+
+            <nav class="navlinks">
+
+                <a href="products.html">Products</a>
+
+                <a href="sell.html">Sell</a>
+
+                <a href="seller-dashboard.html" id="myDashboardLink" style="display:none;">
+                    My Dashboard
+                </a>
+
+                <a href="login.html" id="loginNavLink">
+                    Login
+                </a>
+
+                <a href="cart.html" class="cart-link">
+                    🛒 Cart <b id="cartCount">0</b>
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CATEGORY BAR ================= -->
+
+    <div class="categorybar">
+
+        <div class="wrap cats">
+
+            <a href="products.html?cat=Books">📚 Books & Notes</a>
+
+            <a href="products.html?cat=Electronics">💻 Electronics</a>
+
+            <a href="products.html?cat=Stationery">✏️ Stationery</a>
+
+            <a href="products.html?cat=Hostel">🛏️ Hostel Essentials</a>
+
+            <a href="products.html?cat=Fashion">👕 Fashion</a>
+
+            <a href="products.html?cat=Sports">🏸 Sports & Fitness</a>
+
+            <a href="products.html">All Categories →</a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="wrap">
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero-grid">
+
+            <div class="hero">
+
+                <div class="hero-copy">
+
+                    <p class="eyebrow">STUDENT MARKETPLACE</p>
+
+                    <h1>
+                        Buy & Sell<br>
+                        <span>Everything</span> You Need
+                    </h1>
+
+                    <p>
+                        Books, electronics, stationery, hostel items & more — made for college students.
+                    </p>
+
+                    <a class="btn yellow" href="products.html">
+                        Shop Now →
+                    </a>
+
+                </div>
+
+                <div class="hero-art">
+
+                    <div class="student">🎒</div>
+
+                    <div class="floating f1">📚</div>
+
+                    <div class="floating f2">💻</div>
+
+                    <div class="floating f3">🎧</div>
+
+                </div>
+
+            </div>
+
+
+            <aside class="promo-col">
+
+                <div class="promo purple">
+
+                    <div>
+                        <b>Sell Your Products</b>
+
+                        <h3>Turn unused items into cash.</h3>
+
+                        <a href="sell.html">Start Selling →</a>
+                    </div>
+
+                    <span>💰</span>
+
+                </div>
+
+
+                <div class="promo gold">
+
+                    <div>
+                        <b>Student Deals</b>
+
+                        <h3>Save on campus essentials.</h3>
+
+                        <a href="products.html">View Offers →</a>
+                    </div>
+
+                    <span>🎁</span>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- QUICK CATEGORIES -->
+
+        <section class="quickcats">
+
+            <a href="products.html?cat=Books">
+                <i>📖</i>
+                <b>Books & Notes</b>
+                <small>Textbooks, notes</small>
+            </a>
+
+            <a href="products.html?cat=Electronics">
+                <i>💻</i>
+                <b>Electronics</b>
+                <small>Arduino, gadgets</small>
+            </a>
+
+            <a href="products.html?cat=Stationery">
+                <i>✏️</i>
+                <b>Stationery</b>
+                <small>Daily essentials</small>
+            </a>
+
+            <a href="products.html?cat=Hostel">
+                <i>🛏️</i>
+                <b>Hostel</b>
+                <small>Room essentials</small>
+            </a>
+
+            <a href="products.html?cat=Fashion">
+                <i>👕</i>
+                <b>Fashion</b>
+                <small>Campus wear</small>
+            </a>
+
+            <a href="products.html?cat=Sports">
+                <i>🏋️</i>
+                <b>Sports</b>
+                <small>Fitness & games</small>
+            </a>
+
+        </section>
+
+
+        <!-- TRENDING PRODUCTS -->
+
+        <section class="section-head">
+
+            <div>
+
+                <p class="eyebrow">JUST FOR YOU</p>
+
+                <h2>Trending Products 🔥</h2>
+
+            </div>
+
+            <a href="products.html">View All →</a>
+
+        </section>
+
+        <section id="homeProducts" class="product-grid"></section>
+
+
+        <!-- BANNERS -->
+
+        <section class="split-banners">
+
+            <div class="wide-banner blue">
+
+                <div>
+
+                    <p class="eyebrow">FIRST ORDER</p>
+
+                    <h2>Get 20% OFF</h2>
+
+                    <p>Use code <b>CAMPUS20</b> at checkout.</p>
+
+                    <a class="btn yellow" href="products.html">
+                        Shop Now
+                    </a>
+
+                </div>
+
+                <div class="bigemoji">🎒</div>
+
+            </div>
+
+
+            <div class="wide-banner dark">
+
+                <div>
+
+                    <p class="eyebrow">CAMPUS SELLERS</p>
+
+                    <h2>Got something to sell?</h2>
+
+                    <p>List your unused books, kits and essentials.</p>
+
+                    <a class="btn light" href="sell.html">
+                        Sell a Product
+                    </a>
+
+                </div>
+
+                <div class="bigemoji">📦</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR CATEGORIES -->
+
+        <section class="section-head">
+
+            <div>
+
+                <p class="eyebrow">SHOP BY NEED</p>
+
+                <h2>Popular Categories</h2>
+
+            </div>
+
+        </section>
+
+
+        <section class="category-cards">
+
+            <a href="products.html?cat=Books">
+                <div>📚</div>
+                <b>Books & Notes</b>
+                <span>From ₹99</span>
+            </a>
+
+            <a href="products.html?cat=Electronics">
+                <div>🔌</div>
+                <b>Electronics</b>
+                <span>From ₹199</span>
+            </a>
+
+            <a href="products.html?cat=Stationery">
+                <div>🖊️</div>
+                <b>Stationery</b>
+                <span>From ₹49</span>
+            </a>
+
+            <a href="products.html?cat=Hostel">
+                <div>🛏️</div>
+                <b>Hostel Essentials</b>
+                <span>From ₹149</span>
+            </a>
+
+            <a href="products.html?cat=Fashion">
+                <div>👟</div>
+                <b>Fashion</b>
+                <span>From ₹199</span>
+            </a>
+
+            <a href="products.html?cat=Sports">
+                <div>🏸</div>
+                <b>Sports & Fitness</b>
+                <span>From ₹149</span>
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= TRUST SECTION ================= -->
+
+    <section class="trust">
+
+        <div>
+            🎓 <b>Student Focused</b>
+            <small>Only for college students</small>
+        </div>
+
+        <div>
+            🔒 <b>Secure Payments</b>
+            <small>UPI • Card • COD</small>
+        </div>
+
+        <div>
+            🚚 <b>Fast Delivery</b>
+            <small>Campus-friendly delivery</small>
+        </div>
+
+        <div>
+            💬 <b>Student Support</b>
+            <small>We're here to help</small>
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="wrap foot">
+
+            <div>
+
+                <b class="footer-brand">CampusCart</b>
+
+                <p>Buy smarter. Sell easier. Stay on campus.</p>
+
+            </div>
+
+
+            <div>
+
+                <b>Quick Links</b>
+
+                <a href="products.html">Products</a>
+
+                <a href="sell.html">Sell Product</a>
+
+                <a href="seller-dashboard.html">My Dashboard</a>
+
+                <a href="login.html">Login</a>
+
+            </div>
+
+
+            <div>
+
+                <b>Categories</b>
+
+                <a href="products.html?cat=Books">Books</a>
+
+                <a href="products.html?cat=Electronics">Electronics</a>
+
+                <a href="products.html?cat=Hostel">Hostel</a>
+
+            </div>
+
+        </div>
+
+
+        <p class="copyright">
+            © 2026 CampusCart • College Student Marketplace
+        </p>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="script.js"></script>
+
+    <script>
+
+        // CHECK LOGIN STATUS
+
+        const dashboardUserData = localStorage.getItem("campusCartUser");
+
+        if (dashboardUserData) {
+
+            try {
+
+                const dashboardUser = JSON.parse(dashboardUserData);
+
+                if (dashboardUser && dashboardUser.userId) {
+
+                    document.getElementById("myDashboardLink").style.display = "inline";
+
+                    document.getElementById("loginNavLink").style.display = "none";
+
+                }
+
+            } catch (error) {
+
+                console.error("Unable to read logged-in user:", error);
+
+            }
+
+        }
+
+
+        // LOAD HOME PRODUCTS
+
+        if (typeof renderHomeProducts === "function") {
+
+            renderHomeProducts();
+
+        }
+
+
+        // UPDATE CART COUNT
+
+        if (typeof updateCartCount === "function") {
+
+            updateCartCount();
+
+        }
+
+    </script>
+
+</body>
+
+</html>

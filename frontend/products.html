@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Products — CampusCart</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+<header class="topbar">
+
+    <div class="nav wrap">
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+                🎓
+            </span>
+
+            <span>
+                Campus<span>Cart</span>
+
+                <small>
+                    BUY • SELL • CONNECT
+                </small>
+            </span>
+
+        </a>
+
+
+        <div class="search">
+
+            <input
+                id="productSearch"
+                type="text"
+                placeholder="Search products..."
+                onkeydown="handleSearchKey(event)"
+            >
+
+            <button
+                onclick="searchProducts()"
+            >
+                🔍
+            </button>
+
+        </div>
+
+
+        <nav class="navlinks">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="sell.html">
+                Sell
+            </a>
+
+            <a href="login.html">
+                Login
+            </a>
+
+            <a href="cart.html">
+                🛒 Cart
+                <b id="cartCount">0</b>
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- TOP CATEGORY BAR -->
+
+<div class="categorybar">
+
+    <div class="wrap cats">
+
+        <a href="products.html?cat=All">
+            All
+        </a>
+
+        <a href="products.html?cat=Books">
+            📚 Books
+        </a>
+
+        <a href="products.html?cat=Electronics">
+            💻 Electronics
+        </a>
+
+        <a href="products.html?cat=Stationery">
+            ✏️ Stationery
+        </a>
+
+        <a href="products.html?cat=Hostel">
+            🛏️ Hostel
+        </a>
+
+        <a href="products.html?cat=Fashion">
+            👕 Fashion
+        </a>
+
+        <a href="products.html?cat=Sports">
+            🏸 Sports
+        </a>
+
+        <a href="products.html?cat=Accessories">
+            🎧 Accessories
+        </a>
+
+    </div>
+
+</div>
+
+
+<main class="wrap page">
+
+
+    <div class="listing-head">
+
+        <div>
+
+            <p class="eyebrow">
+                CAMPUS MARKETPLACE
+            </p>
+
+            <h1 id="title">
+                All Products
+            </h1>
+
+            <p>
+                Find useful products from fellow students.
+            </p>
+
+        </div>
+
+
+        <select
+            id="sort"
+            onchange="renderProducts()"
+        >
+
+            <option value="default">
+                Sort: Recommended
+            </option>
+
+            <option value="low">
+                Price: Low to High
+            </option>
+
+            <option value="high">
+                Price: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filter-row">
+
+        <button
+            class="filter active"
+            onclick="setCat('All', this)"
+        >
+            All
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Books', this)"
+        >
+            Books
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Electronics', this)"
+        >
+            Electronics
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Stationery', this)"
+        >
+            Stationery
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Hostel', this)"
+        >
+            Hostel
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Fashion', this)"
+        >
+            Fashion
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Sports', this)"
+        >
+            Sports
+        </button>
+
+        <button
+            class="filter"
+            onclick="setCat('Accessories', this)"
+        >
+            Accessories
+        </button>
+
+    </div>
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="api-loading"
+    >
+
+        <div class="loading-spinner">
+            ⟳
+        </div>
+
+        <p>
+            Loading products...
+        </p>
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <section
+        id="productsGrid"
+        class="product-grid large"
+    ></section>
+
+
+</main>
+
+
+<footer>
+
+    <p class="copyright">
+        © 2026 CampusCart
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+<script>
+
+    initProductsPage();
+
+    updateCartCount();
+
+</script>
+
+</body>
+
+</html>

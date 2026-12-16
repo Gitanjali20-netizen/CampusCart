@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusCart - Seller Dashboard</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7fb;
+            color: #222;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 75px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            box-shadow:
+                0 2px 10px rgba(0,0,0,0.05);
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #5b5ce2;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #5b5ce2;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .user-name {
+            font-weight: bold;
+            color: #5b5ce2;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #f0f0ff;
+            color: #5b5ce2;
+
+            padding: 8px 13px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #e2e2ff;
+        }
+
+        /* ================= HEADER ================= */
+
+        .dashboard-header {
+            padding: 45px 7% 25px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            width: 86%;
+            margin: 0 auto 30px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* ================= DASHBOARD ================= */
+
+        .dashboard-container {
+            width: 86%;
+
+            margin: 0 auto 60px;
+
+            background: white;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 5px 25px rgba(0,0,0,0.05);
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+        }
+
+        .sell-btn {
+            background: #5b5ce2;
+            color: white;
+
+            padding: 11px 18px;
+
+            border-radius: 9px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .sell-btn:hover {
+            background: #4849c7;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .product-card {
+            border: 1px solid #eee;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+
+            background: white;
+
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .product-image {
+            height: 150px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eeeeff,
+                    #fafaff
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 50px;
+        }
+
+        .product-info {
+            padding: 18px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            color: #5b5ce2;
+
+            font-size: 19px;
+
+            font-weight: bold;
+
+            margin-bottom: 10px;
+        }
+
+        .details {
+            color: #777;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        /* ================= STATUS ================= */
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            margin-top: 12px;
+        }
+
+        .available {
+            background: #e9f9ef;
+            color: #18733a;
+        }
+
+        .sold {
+            background: #ffeaea;
+            color: #b42323;
+        }
+
+        /* ================= SOLD BUTTON ================= */
+
+        .sold-btn {
+            width: 100%;
+
+            margin-top: 14px;
+
+            padding: 11px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #ef4444;
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .sold-btn:hover {
+            background: #dc2626;
+        }
+
+        .sold-btn:disabled {
+            background: #d1d5db;
+
+            color: #6b7280;
+
+            cursor: not-allowed;
+        }
+
+        .sold-btn.loading {
+            background: #9ca3af;
+            cursor: wait;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            text-align: center;
+
+            padding: 60px 20px;
+
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        /* ================= LOADING ================= */
+
+        .loading {
+            text-align: center;
+
+            padding: 50px;
+
+            color: #777;
+
+            font-size: 15px;
+        }
+
+        /* ================= ERROR ================= */
+
+        .error {
+            background: #fff0f0;
+
+            border: 1px solid #f2bcbc;
+
+            color: #b42323;
+
+            padding: 15px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        /* ================= SUCCESS ================= */
+
+        .success-message {
+            display: none;
+
+            background: #ecfdf5;
+
+            border: 1px solid #a7f3d0;
+
+            color: #047857;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+            font-weight: bold;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .products-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            nav {
+                height: auto;
+
+                padding: 15px 4%;
+
+                flex-wrap: wrap;
+
+                gap: 12px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-container,
+            .stats {
+                width: 92%;
+            }
+
+            .dashboard-header {
+                padding-left: 4%;
+                padding-right: 4%;
+            }
+
+            .section-heading {
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 15px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            🛒 CampusCart
+        </div>
+
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="products.html">
+                    Products
+                </a>
+            </li>
+
+            <li>
+                <a href="sell.html">
+                    Sell
+                </a>
+            </li>
+
+        </ul>
+
+
+        <div class="user-area">
+
+            👤
+
+            <span
+                id="userName"
+                class="user-name">
+                Seller
+            </span>
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= HEADER ================= -->
+
+    <section class="dashboard-header">
+
+        <h1>
+            Seller Dashboard 📦
+        </h1>
+
+        <p id="welcomeText">
+            Manage your CampusCart products.
+        </p>
+
+    </section>
+
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                📦
+            </div>
+
+            <h3 id="totalProducts">
+                0
+            </h3>
+
+            <p>
+                Total Products
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🟢
+            </div>
+
+            <h3 id="availableProducts">
+                0
+            </h3>
+
+            <p>
+                Available
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon">
+                🔴
+            </div>
+
+            <h3 id="soldProducts">
+                0
+            </h3>
+
+            <p>
+                Sold
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="dashboard-container">
+
+        <div class="section-heading">
+
+            <h2>
+                My Products
+            </h2>
+
+            <a
+                href="sell.html"
+                class="sell-btn">
+
+                + Sell Product
+
+            </a>
+
+        </div>
+
+
+        <div
+            id="successMessage"
+            class="success-message">
+        </div>
+
+
+        <div
+            id="loading"
+            class="loading">
+
+            Loading your products...
+
+        </div>
+
+
+        <div
+            id="error"
+            class="error"
+            style="display:none;">
+        </div>
+
+
+        <div
+            id="productsGrid"
+            class="products-grid">
+
+        </div>
+
+
+        <div
+            id="emptyState"
+            class="empty-state"
+            style="display:none;">
+
+            <div class="empty-icon">
+                📦
+            </div>
+
+            <h3>
+                No Products Yet
+            </h3>
+
+            <p>
+                You haven't listed any products on CampusCart.
+            </p>
+
+            <br>
+
+            <a
+                href="sell.html"
+                class="sell-btn">
+
+                Sell Your First Product
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+
+        const API_URL =
+            "http://localhost:8080/api/products";
+
+
+        /* ==========================================
+           AUTHENTICATION
+        ========================================== */
+
+        const userId =
+            Number(
+                localStorage.getItem("userId")
+            );
+
+
+        const userName =
+            localStorage.getItem(
+                "userName"
+            );
+
+
+        const storedUser =
+            localStorage.getItem(
+                "campusCartUser"
+            );
+
+
+        /*
+         * User must be logged in.
+         */
+
+        if (
+            !userId ||
+            !userName ||
+            !storedUser
+        ) {
+
+            alert(
+                "Please login first to access Seller Dashboard."
+            );
+
+            window.location.href =
+                "login.html";
+        }
+
+
+        document
+            .getElementById("userName")
+            .textContent =
+            userName || "Seller";
+
+
+        document
+            .getElementById("welcomeText")
+            .textContent =
+            "Welcome, " +
+            userName +
+            "! Here are your CampusCart products.";
+
+
+        /* ==========================================
+           LOAD SELLER PRODUCTS
+        ========================================== */
+
+        async function loadSellerProducts() {
+
+            const loading =
+                document.getElementById(
+                    "loading"
+                );
+
+            const errorBox =
+                document.getElementById(
+                    "error"
+                );
+
+            const emptyState =
+                document.getElementById(
+                    "emptyState"
+                );
+
+            try {
+
+                loading.style.display =
+                    "block";
+
+                errorBox.style.display =
+                    "none";
+
+                emptyState.style.display =
+                    "none";
+
+
+                const response =
+                    await fetch(
+                        API_URL +
+                        "/seller/" +
+                        userId
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Unable to load your products."
+                    );
+
+                }
+
+
+                const products =
+                    await response.json();
+
+
+                loading.style.display =
+                    "none";
+
+
+                updateStats(
+                    products
+                );
+
+
+                if (
+                    products.length === 0
+                ) {
+
+                    emptyState.style.display =
+                        "block";
+
+                    return;
+                }
+
+
+                renderProducts(
+                    products
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                loading.style.display =
+                    "none";
+
+
+                errorBox.textContent =
+                    "❌ " +
+                    error.message;
+
+
+                errorBox.style.display =
+                    "block";
+
+            }
+
+        }
+
+
+        /* ==========================================
+           UPDATE STATS
+        ========================================== */
+
+        function updateStats(
+            products
+        ) {
+
+            const total =
+                products.length;
+
+
+            const available =
+                products.filter(
+                    product =>
+                        String(
+                            product.status
+                        ).toUpperCase() ===
+                        "AVAILABLE"
+                ).length;
+
+
+            const sold =
+                products.filter(
+                    product =>
+                        String(
+                            product.status
+                        ).toUpperCase() ===
+                        "SOLD"
+                ).length;
+
+
+            document
+                .getElementById(
+                    "totalProducts"
+                )
+                .textContent =
+                total;
+
+
+            document
+                .getElementById(
+                    "availableProducts"
+                )
+                .textContent =
+                available;
+
+
+            document
+                .getElementById(
+                    "soldProducts"
+                )
+                .textContent =
+                sold;
+
+        }
+
+
+        /* ==========================================
+           RENDER PRODUCTS
+        ========================================== */
+
+        function renderProducts(
+            products
+        ) {
+
+            const grid =
+                document.getElementById(
+                    "productsGrid"
+                );
+
+
+            grid.innerHTML = "";
+
+
+            products.forEach(
+                product => {
+
+                    const card =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    card.className =
+                        "product-card";
+
+
+                    const status =
+                        String(
+                            product.status || ""
+                        ).toUpperCase();
+
+
+                    const statusClass =
+                        status === "SOLD"
+                            ? "sold"
+                            : "available";
+
+
+                    const statusText =
+                        status === "SOLD"
+                            ? "🔴 SOLD"
+                            : "🟢 AVAILABLE";
+
+
+                    /*
+                     * API supports both name
+                     * and productName.
+                     */
+
+                    const productName =
+                        product.name ||
+                        product.productName ||
+                        "Unnamed Product";
+
+
+                    const productId =
+                        product.id ||
+                        product.productId;
+
+
+                    card.innerHTML = `
+
+                        <div class="product-image">
+                            ${getProductIcon(
+                                product.category
+                            )}
+                        </div>
+
+                        <div class="product-info">
+
+                            <h3>
+                                ${escapeHtml(
+                                    productName
+                                )}
+                            </h3>
+
+                            <div class="price">
+                                ₹${product.price}
+                            </div>
+
+                            <div class="details">
+
+                                <div>
+                                    📂 Category:
+                                    ${escapeHtml(
+                                        product.category ||
+                                        ""
+                                    )}
+                                </div>
+
+                                <div>
+                                    ✨ Condition:
+                                    ${escapeHtml(
+                                        product.condition ||
+                                        ""
+                                    )}
+                                </div>
+
+                                <div>
+                                    🆔 Product ID:
+                                    ${productId}
+                                </div>
+
+                            </div>
+
+                            <span
+                                class="status ${statusClass}">
+
+                                ${statusText}
+
+                            </span>
+
+
+                            ${
+                                status === "AVAILABLE"
+
+                                ? `
+
+                                    <button
+                                        class="sold-btn"
+                                        onclick="markAsSold(
+                                            ${productId},
+                                            this
+                                        )">
+
+                                        Mark as Sold
+
+                                    </button>
+
+                                  `
+
+                                : `
+
+                                    <button
+                                        class="sold-btn"
+                                        disabled>
+
+                                        Product Sold ✓
+
+                                    </button>
+
+                                  `
+                            }
+
+                        </div>
+
+                    `;
+
+
+                    grid.appendChild(
+                        card
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* ==========================================
+           MARK PRODUCT AS SOLD
+        ========================================== */
+
+        async function markAsSold(
+            productId,
+            button
+        ) {
+
+            const confirmSold =
+                confirm(
+                    "Are you sure you want to mark this product as SOLD?"
+                );
+
+
+            if (!confirmSold) {
+
+                return;
+
+            }
+
+
+            /*
+             * Prevent double clicking.
+             */
+
+            button.disabled =
+                true;
+
+            button.classList.add(
+                "loading"
+            );
+
+            button.textContent =
+                "Marking as Sold...";
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        API_URL +
+                        "/" +
+                        productId +
+                        "/sold",
+                        {
+
+                            method: "PUT",
+
+                            headers: {
+                                "Content-Type":
+                                    "application/json"
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    sellerId:
+                                        userId
+
+                                })
+
+                        }
+                    );
+
+
+                let result = {};
+
+                try {
+
+                    result =
+                        await response.json();
+
+                } catch (jsonError) {
+
+                    console.log(
+                        "No JSON response."
+                    );
+
+                }
+
+
+                if (
+                    response.ok &&
+                    (
+                        result.success === true ||
+                        result.message
+                    )
+                ) {
+
+                    showSuccess(
+                        "✅ Product marked as SOLD successfully!"
+                    );
+
+
+                    /*
+                     * Reload seller products
+                     * from database.
+                     */
+
+                    await loadSellerProducts();
+
+                }
+
+                else {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to mark product as sold."
+                    );
+
+                }
+
+
+            } catch (error) {
+
+                console.error(
+                    error
+                );
+
+
+                button.disabled =
+                    false;
+
+                button.classList.remove(
+                    "loading"
+                );
+
+                button.textContent =
+                    "Mark as Sold";
+
+
+                showError(
+                    "❌ " +
+                    error.message
+                );
+
+            }
+
+        }
+
+
+        /* ==========================================
+           SUCCESS MESSAGE
+        ========================================== */
+
+        function showSuccess(
+            message
+        ) {
+
+            const box =
+                document.getElementById(
+                    "successMessage"
+                );
+
+
+            box.textContent =
+                message;
+
+
+            box.style.display =
+                "block";
+
+
+            setTimeout(
+                function() {
+
+                    box.style.display =
+                        "none";
+
+                },
+                3000
+            );
+
+        }
+
+
+        /* ==========================================
+           ERROR MESSAGE
+        ========================================== */
+
+        function showError(
+            message
+        ) {
+
+            const box =
+                document.getElementById(
+                    "error"
+                );
+
+
+            box.textContent =
+                message;
+
+
+            box.style.display =
+                "block";
+
+
+            setTimeout(
+                function() {
+
+                    box.style.display =
+                        "none";
+
+                },
+                4000
+            );
+
+        }
+
+
+        /* ==========================================
+           PRODUCT ICON
+        ========================================== */
+
+        function getProductIcon(
+            category
+        ) {
+
+            const icons = {
+
+                Books: "📚",
+
+                Electronics: "💻",
+
+                Stationery: "✏️",
+
+                Hostel: "🛏️",
+
+                Sports: "🏸",
+
+                Fashion: "👕",
+
+                Accessories: "🎧"
+
+            };
+
+
+            return icons[
+                category
+            ] || "📦";
+
+        }
+
+
+        /* ==========================================
+           HTML ESCAPE
+        ========================================== */
+
+        function escapeHtml(
+            value
+        ) {
+
+            return String(
+                value
+            )
+
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+
+        }
+
+
+        /* ==========================================
+           LOGOUT
+        ========================================== */
+
+        function logout() {
+
+            localStorage.removeItem(
+                "campusCartUser"
+            );
+
+            localStorage.removeItem(
+                "userId"
+            );
+
+            localStorage.removeItem(
+                "userName"
+            );
+
+            localStorage.removeItem(
+                "userEmail"
+            );
+
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* ==========================================
+           START
+        ========================================== */
+
+        loadSellerProducts();
+
+    </script>
+
+</body>
+
+</html>

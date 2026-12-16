@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sell Product | CampusCart</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f6f8fc;
+            color: #1f2937;
+        }
+
+        /* ================= HEADER ================= */
+
+        header {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2563eb;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #4b5563;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #ef4444;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page-wrapper {
+            min-height: calc(100vh - 72px);
+
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+
+            padding: 50px 20px 70px;
+        }
+
+        .sell-card {
+            width: 100%;
+            max-width: 850px;
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+            border-radius: 18px;
+
+            padding: 38px;
+
+            box-shadow:
+                0 10px 30px rgba(15, 23, 42, 0.07);
+        }
+
+        /* ================= HEADER ================= */
+
+        .sell-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sell-icon {
+            width: 58px;
+            height: 58px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 15px;
+
+            background: #eff6ff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 28px;
+        }
+
+        .sell-header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: #111827;
+        }
+
+        .sell-header p {
+            color: #6b7280;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* ================= SELLER BOX ================= */
+
+        .seller-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+
+            padding: 18px;
+
+            border-radius: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .seller-box h3 {
+            color: #1d4ed8;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .seller-box p {
+            font-size: 14px;
+            color: #374151;
+            margin: 4px 0;
+        }
+
+        .seller-box strong {
+            color: #111827;
+        }
+
+        /* ================= FORM ================= */
+
+        #sellForm {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+
+            padding: 12px 14px;
+
+            font-size: 14px;
+            color: #111827;
+
+            background: white;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input,
+        select {
+            height: 48px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        input[readonly] {
+            background: #f3f4f6;
+            cursor: not-allowed;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .sell-btn {
+            grid-column: 1 / -1;
+
+            height: 50px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #2563eb;
+            color: white;
+
+            font-size: 16px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+            transition: 0.2s;
+        }
+
+        .sell-btn:hover {
+            background: #1d4ed8;
+
+            box-shadow:
+                0 6px 18px rgba(37, 99, 235, 0.25);
+        }
+
+        .sell-btn:disabled {
+            background: #93c5fd;
+            cursor: not-allowed;
+        }
+
+        /* ================= MESSAGE ================= */
+
+        .sell-message {
+            margin-top: 20px;
+
+            padding: 13px 15px;
+
+            border-radius: 9px;
+
+            text-align: center;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            display: none;
+        }
+
+        .sell-message.show {
+            display: block;
+        }
+
+        .sell-message.success {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+        }
+
+        .sell-message.error {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+        }
+
+        .sell-message.loading {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* ================= INFO ================= */
+
+        .selling-info {
+            margin-top: 30px;
+
+            padding: 18px;
+
+            background: #f8fafc;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 12px;
+        }
+
+        .selling-info h3 {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #111827;
+        }
+
+        .selling-info ul {
+            padding-left: 20px;
+        }
+
+        .selling-info li {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 0 20px;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .sell-card {
+                padding: 25px 20px;
+            }
+
+            #sellForm {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width,
+            .sell-btn {
+                grid-column: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            header {
+                height: auto;
+                min-height: 65px;
+
+                flex-direction: column;
+                gap: 10px;
+
+                padding: 14px 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-wrapper {
+                padding: 25px 12px 50px;
+            }
+
+            .sell-card {
+                border-radius: 14px;
+                padding: 22px 16px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="logo">
+            CampusCart
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="products.html">
+                Products
+            </a>
+
+            <a href="sell.html">
+                Sell
+            </a>
+
+            <a href="cart.html">
+                Cart
+            </a>
+
+            <button
+                class="logout-btn"
+                onclick="logout()">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="page-wrapper">
+
+        <section class="sell-card">
+
+            <div class="sell-header">
+
+                <div class="sell-icon">
+                    🛍️
+                </div>
+
+                <h1>
+                    Sell Your Product
+                </h1>
+
+                <p>
+                    Give your unused campus items a new home
+                    and earn money from fellow students.
+                </p>
+
+            </div>
+
+
+            <!-- ================= SELLER IDENTITY ================= -->
+
+            <div class="seller-box">
+
+                <h3>
+                    🔐 Logged-in Seller
+                </h3>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="sellerDisplayName">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="sellerDisplayEmail">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Seller ID:</strong>
+                    <span id="sellerDisplayId">Loading...</span>
+                </p>
+
+            </div>
+
+
+            <!-- ================= FORM ================= -->
+
+            <form id="sellForm">
+
+                <!-- PRODUCT NAME -->
+
+                <div class="form-group full-width">
+
+                    <label for="productName">
+                        Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="e.g. Java Programming Book"
+                        required>
+
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="form-group">
+
+                    <label for="productPrice">
+                        Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="productPrice"
+                        placeholder="Enter selling price"
+                        min="1"
+                        required>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label for="productCategory">
+                        Category
+                    </label>
+
+                    <select
+                        id="productCategory"
+                        required>
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="Books">
+                            Books
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Stationery">
+                            Stationery
+                        </option>
+
+                        <option value="Hostel">
+                            Hostel
+                        </option>
+
+                        <option value="Sports">
+                            Sports
+                        </option>
+
+                        <option value="Fashion">
+                            Fashion
+                        </option>
+
+                        <option value="Accessories">
+                            Accessories
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- CONDITION -->
+
+                <div class="form-group">
+
+                    <label for="productCondition">
+                        Product Condition
+                    </label>
+
+                    <select
+                        id="productCondition"
+                        required>
+
+                        <option value="">
+                            Select condition
+                        </option>
+
+                        <option value="New">
+                            New
+                        </option>
+
+                        <option value="Like New">
+                            Like New
+                        </option>
+
+                        <option value="Used">
+                            Used
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group full-width">
+
+                    <label for="productDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="productDescription"
+                        placeholder="Describe your product..."
+                        required></textarea>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="sell-btn"
+                    id="sellButton">
+
+                    List Product
+
+                </button>
+
+            </form>
+
+
+            <!-- ================= MESSAGE ================= -->
+
+            <div
+                id="sellMessage"
+                class="sell-message">
+            </div>
+
+
+            <!-- ================= INFO ================= -->
+
+            <div class="selling-info">
+
+                <h3>
+                    💡 Before you list
+                </h3>
+
+                <ul>
+
+                    <li>
+                        Enter accurate product information.
+                    </li>
+
+                    <li>
+                        Set a reasonable price for fellow students.
+                    </li>
+
+                    <li>
+                        Select the correct product condition.
+                    </li>
+
+                    <li>
+                        Your listing will automatically be connected
+                        to your logged-in seller account.
+                    </li>
+
+                    <li>
+                        New listings are marked as
+                        <strong>AVAILABLE</strong>.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        const API_URL =
+            "http://localhost:8080/api/products";
+
+
+        /* ============================================
+           AUTHENTICATION CHECK
+        ============================================ */
+
+        const userId =
+            localStorage.getItem("userId");
+
+        const userName =
+            localStorage.getItem("userName");
+
+        const userEmail =
+            localStorage.getItem("userEmail");
+
+
+        /*
+         * If user is not logged in,
+         * do NOT allow access to Sell page.
+         */
+
+        if (
+            !userId ||
+            !userName
+        ) {
+
+            alert(
+                "Please login first to sell a product."
+            );
+
+            window.location.href =
+                "login.html";
+        }
+
+
+        /* ============================================
+           DISPLAY LOGGED-IN SELLER
+        ============================================ */
+
+        document.getElementById(
+            "sellerDisplayName"
+        ).innerText =
+            userName || "Unknown";
+
+        document.getElementById(
+            "sellerDisplayEmail"
+        ).innerText =
+            userEmail || "Not available";
+
+        document.getElementById(
+            "sellerDisplayId"
+        ).innerText =
+            userId || "Not available";
+
+
+        /* ============================================
+           FORM ELEMENTS
+        ============================================ */
+
+        const sellForm =
+            document.getElementById("sellForm");
+
+        const sellMessage =
+            document.getElementById("sellMessage");
+
+        const sellButton =
+            document.getElementById("sellButton");
+
+
+        /* ============================================
+           MESSAGE
+        ============================================ */
+
+        function showMessage(
+            message,
+            type
+        ) {
+
+            sellMessage.innerText =
+                message;
+
+            sellMessage.className =
+                "sell-message show " + type;
+        }
+
+
+        /* ============================================
+           SUBMIT PRODUCT
+        ============================================ */
+
+        sellForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                /* ------------------------------------
+                   AUTH CHECK AGAIN
+                ------------------------------------ */
+
+                const currentUserId =
+                    localStorage.getItem("userId");
+
+                const currentUserName =
+                    localStorage.getItem("userName");
+
+
+                if (
+                    !currentUserId ||
+                    !currentUserName
+                ) {
+
+                    alert(
+                        "Your login session has expired. Please login again."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+                }
+
+
+                /* ------------------------------------
+                   GET PRODUCT VALUES
+                ------------------------------------ */
+
+                const productName =
+                    document
+                        .getElementById("productName")
+                        .value
+                        .trim();
+
+                const productPrice =
+                    document
+                        .getElementById("productPrice")
+                        .value;
+
+                const productCategory =
+                    document
+                        .getElementById("productCategory")
+                        .value;
+
+                const productCondition =
+                    document
+                        .getElementById("productCondition")
+                        .value;
+
+                const productDescription =
+                    document
+                        .getElementById("productDescription")
+                        .value
+                        .trim();
+
+
+                /* ------------------------------------
+                   VALIDATION
+                ------------------------------------ */
+
+                if (
+                    !productName ||
+                    !productPrice ||
+                    !productCategory ||
+                    !productCondition ||
+                    !productDescription
+                ) {
+
+                    showMessage(
+                        "Please fill all fields.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                if (
+                    Number(productPrice) <= 0
+                ) {
+
+                    showMessage(
+                        "Price must be greater than ₹0.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                /* ------------------------------------
+                   DISABLE BUTTON
+                ------------------------------------ */
+
+                sellButton.disabled =
+                    true;
+
+                sellButton.innerText =
+                    "Listing Product...";
+
+
+                showMessage(
+                    "Connecting to CampusCart...",
+                    "loading"
+                );
+
+
+                /* ------------------------------------
+                   PRODUCT OBJECT
+                ------------------------------------ */
+
+                const product = {
+
+                    productName:
+                        productName,
+
+                    price:
+                        Number(productPrice),
+
+                    category:
+                        productCategory,
+
+                    condition:
+                        productCondition,
+
+                    sellerName:
+                        currentUserName,
+
+                    sellerId:
+                        Number(currentUserId),
+
+                    description:
+                        productDescription
+
+                };
+
+
+                try {
+
+                    /* --------------------------------
+                       SEND TO JAVA API
+                    -------------------------------- */
+
+                    const response =
+                        await fetch(
+                            API_URL,
+                            {
+
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify(product)
+
+                            }
+                        );
+
+
+                    let result = {};
+
+                    try {
+
+                        result =
+                            await response.json();
+
+                    } catch (jsonError) {
+
+                        console.log(
+                            "Response is not JSON."
+                        );
+
+                    }
+
+
+                    /* --------------------------------
+                       SUCCESS
+                    -------------------------------- */
+
+                    if (
+                        response.ok &&
+                        (
+                            result.success === true ||
+                            response.status === 200 ||
+                            response.status === 201
+                        )
+                    ) {
+
+                        showMessage(
+                            "✅ Product listed successfully!",
+                            "success"
+                        );
+
+
+                        sellForm.reset();
+
+
+                        sellButton.innerText =
+                            "Product Listed ✓";
+
+
+                        /*
+                         * Redirect to Products
+                         * after successful insertion.
+                         */
+
+                        setTimeout(
+                            function() {
+
+                                window.location.href =
+                                    "products.html";
+
+                            },
+                            1200
+                        );
+
+                    }
+
+                    else {
+
+                        showMessage(
+                            "❌ " +
+                            (
+                                result.message ||
+                                "Failed to add product."
+                            ),
+                            "error"
+                        );
+
+
+                        sellButton.disabled =
+                            false;
+
+                        sellButton.innerText =
+                            "List Product";
+                    }
+
+
+                } catch (error) {
+
+                    console.error(
+                        "CampusCart API Error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "❌ Cannot connect to CampusCart server. Make sure Java API is running.",
+                        "error"
+                    );
+
+
+                    sellButton.disabled =
+                        false;
+
+                    sellButton.innerText =
+                        "List Product";
+                }
+
+            }
+        );
+
+
+        /* ============================================
+           LOGOUT
+        ============================================ */
+
+        function logout() {
+
+            localStorage.removeItem(
+                "campusCartUser"
+            );
+
+            localStorage.removeItem(
+                "userId"
+            );
+
+            localStorage.removeItem(
+                "userName"
+            );
+
+            localStorage.removeItem(
+                "userEmail"
+            );
+
+
+            alert(
+                "You have been logged out."
+            );
+
+
+            window.location.href =
+                "login.html";
+        }
+
+    </script>
+
+</body>
+
+</html>

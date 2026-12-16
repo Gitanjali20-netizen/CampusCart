@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login — CampusCart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =====================================================
+           CAMPUSCART LOGIN PAGE
+           ===================================================== */
+
+        .auth-body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #dbeafe,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at bottom right,
+                    #ede9fe,
+                    transparent 35%
+                ),
+                #f8fafc;
+
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 22px;
+
+            box-shadow:
+                0 15px 45px
+                rgba(15, 23, 42, 0.12);
+
+            text-align: center;
+        }
+
+        /* =====================================================
+           BRAND
+           ===================================================== */
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+
+            text-decoration: none;
+            color: #111827;
+
+            font-weight: 800;
+            font-size: 24px;
+
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            font-size: 32px;
+        }
+
+        .brand span span {
+            color: #2563eb;
+        }
+
+        .brand small {
+            display: block;
+
+            font-size: 9px;
+            letter-spacing: 2px;
+
+            color: #64748b;
+
+            margin-top: 2px;
+        }
+
+        /* =====================================================
+           HEADING
+           ===================================================== */
+
+        .auth-card h1 {
+            margin: 10px 0 8px;
+
+            font-size: 30px;
+
+            color: #111827;
+        }
+
+        .auth-card > p {
+            color: #64748b;
+
+            margin-bottom: 25px;
+        }
+
+        /* =====================================================
+           INPUTS
+           ===================================================== */
+
+        .auth-card input {
+            width: 100%;
+            box-sizing: border-box;
+
+            padding: 14px 16px;
+
+            margin-bottom: 15px;
+
+            border: 1px solid #dbe2ea;
+
+            border-radius: 12px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        .auth-card input:focus {
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, 0.10);
+        }
+
+        /* =====================================================
+           PASSWORD
+           ===================================================== */
+
+        .password-wrapper {
+            position: relative;
+
+            width: 100%;
+
+            margin-bottom: 15px;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+
+            padding-right: 52px;
+
+            margin-bottom: 0;
+        }
+
+        .password-toggle {
+            position: absolute;
+
+            right: 12px;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            padding: 5px;
+
+            line-height: 1;
+        }
+
+        .password-toggle:hover {
+            transform:
+                translateY(-50%)
+                scale(1.1);
+        }
+
+        /* =====================================================
+           LOGIN BUTTON
+           ===================================================== */
+
+        .login-btn {
+            width: 100%;
+
+            border: none;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            background: #2563eb;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .login-btn:hover {
+            background: #1d4ed8;
+
+            transform:
+                translateY(-1px);
+        }
+
+        .login-btn:disabled {
+            background: #93c5fd;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+        /* =====================================================
+           MESSAGE
+           ===================================================== */
+
+        .message {
+            display: none;
+
+            margin: 15px 0;
+
+            padding: 12px 14px;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            text-align: left;
+        }
+
+        .message.error {
+            display: block;
+
+            background: #fef2f2;
+
+            color: #b91c1c;
+
+            border:
+                1px solid #fecaca;
+        }
+
+        .message.success {
+            display: block;
+
+            background: #f0fdf4;
+
+            color: #15803d;
+
+            border:
+                1px solid #bbf7d0;
+        }
+
+        /* =====================================================
+           AUTH LINKS
+           ===================================================== */
+
+        .auth-links {
+            margin-top: 22px;
+
+            font-size: 14px;
+
+            color: #64748b;
+        }
+
+        .auth-links a {
+            color: #2563eb;
+
+            font-weight: 600;
+
+            text-decoration: none;
+        }
+
+        .auth-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* =====================================================
+           INFO BOX
+           ===================================================== */
+
+        .login-info {
+            margin-top: 20px;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            background: #eff6ff;
+
+            color: #1e40af;
+
+            font-size: 12px;
+        }
+
+        /* =====================================================
+           BACK LINK
+           ===================================================== */
+
+        .back-link {
+            display: inline-block;
+
+            margin-top: 18px;
+
+            color: #475569;
+
+            text-decoration: none;
+
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #2563eb;
+        }
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 480px) {
+
+            .auth-card {
+                padding: 25px 20px;
+            }
+
+            .auth-card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+
+<body class="auth-body">
+
+    <div class="auth-card">
+
+        <!-- =================================================
+             CAMPUSCART BRAND
+             ================================================= -->
+
+        <a
+            class="brand center"
+            href="index.html"
+        >
+
+            <span class="brand-icon">
+                🎓
+            </span>
+
+            <span>
+
+                Campus<span>Cart</span>
+
+                <small>
+                    BUY • SELL • CONNECT
+                </small>
+
+            </span>
+
+        </a>
+
+
+        <!-- =================================================
+             HEADING
+             ================================================= -->
+
+        <h1>
+            Welcome back 👋
+        </h1>
+
+        <p>
+            Login to your student account.
+        </p>
+
+
+        <!-- =================================================
+             LOGIN FORM
+             ================================================= -->
+
+        <form id="loginForm">
+
+            <!-- EMAIL -->
+
+            <input
+                id="email"
+                type="email"
+                placeholder="College email"
+                autocomplete="email"
+                required
+            >
+
+
+            <!-- PASSWORD -->
+
+            <div class="password-wrapper">
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    id="togglePassword"
+                    class="password-toggle"
+                    onclick="togglePasswordVisibility()"
+                    aria-label="Show password"
+                >
+                    👁️
+                </button>
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div
+                id="loginMessage"
+                class="message"
+            ></div>
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                id="loginButton"
+                type="submit"
+                class="login-btn"
+            >
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- =================================================
+             REGISTER
+             ================================================= -->
+
+        <div class="auth-links">
+
+            New here?
+
+            <a href="register.html">
+                Create account
+            </a>
+
+        </div>
+
+
+        <!-- =================================================
+             INFORMATION
+             ================================================= -->
+
+        <div class="login-info">
+
+            🔐 Your login is verified using the
+            CampusCart database.
+
+        </div>
+
+
+        <!-- =================================================
+             BACK
+             ================================================= -->
+
+        <a
+            href="index.html"
+            class="back-link"
+        >
+            ← Back to CampusCart
+        </a>
+
+    </div>
+
+
+    <!-- =====================================================
+         LOGIN JAVASCRIPT
+         ===================================================== -->
+
+    <script>
+
+        const API_URL =
+            "http://localhost:8080/api";
+
+
+        const loginForm =
+            document.getElementById(
+                "loginForm"
+            );
+
+
+        const emailInput =
+            document.getElementById(
+                "email"
+            );
+
+
+        const passwordInput =
+            document.getElementById(
+                "password"
+            );
+
+
+        const loginButton =
+            document.getElementById(
+                "loginButton"
+            );
+
+
+        const loginMessage =
+            document.getElementById(
+                "loginMessage"
+            );
+
+
+        /* =====================================================
+           SHOW MESSAGE
+           ===================================================== */
+
+        function showMessage(
+            message,
+            type
+        ) {
+
+            loginMessage.textContent =
+                message;
+
+            loginMessage.className =
+                "message " + type;
+        }
+
+
+        /* =====================================================
+           SHOW / HIDE PASSWORD
+           ===================================================== */
+
+        function togglePasswordVisibility() {
+
+            if (
+                passwordInput.type ===
+                "password"
+            ) {
+
+                passwordInput.type =
+                    "text";
+
+                document
+                    .getElementById(
+                        "togglePassword"
+                    )
+                    .textContent = "🙈";
+
+                document
+                    .getElementById(
+                        "togglePassword"
+                    )
+                    .setAttribute(
+                        "aria-label",
+                        "Hide password"
+                    );
+
+            } else {
+
+                passwordInput.type =
+                    "password";
+
+                document
+                    .getElementById(
+                        "togglePassword"
+                    )
+                    .textContent = "👁️";
+
+                document
+                    .getElementById(
+                        "togglePassword"
+                    )
+                    .setAttribute(
+                        "aria-label",
+                        "Show password"
+                    );
+            }
+        }
+
+
+        /* =====================================================
+           LOGIN
+           ===================================================== */
+
+        loginForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    emailInput.value.trim();
+
+
+                const password =
+                    passwordInput.value;
+
+
+                /* =============================================
+                   VALIDATION
+                   ============================================= */
+
+                if (
+                    !email ||
+                    !password
+                ) {
+
+                    showMessage(
+                        "Please enter email and password.",
+                        "error"
+                    );
+
+                    return;
+                }
+
+
+                /* =============================================
+                   LOADING
+                   ============================================= */
+
+                loginButton.disabled =
+                    true;
+
+                loginButton.textContent =
+                    "Logging in...";
+
+                loginMessage.className =
+                    "message";
+
+
+                try {
+
+                    /* =========================================
+                       SEND LOGIN REQUEST TO JAVA API
+                       ========================================= */
+
+                    const response =
+                        await fetch(
+                            API_URL +
+                            "/login",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify({
+                                        email:
+                                            email,
+
+                                        password:
+                                            password
+                                    })
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    /* =========================================
+                       LOGIN FAILED
+                       ========================================= */
+
+                    if (
+                        !response.ok ||
+                        !data.success
+                    ) {
+
+                        showMessage(
+                            data.message ||
+                            "Invalid email or password.",
+                            "error"
+                        );
+
+                        return;
+                    }
+
+
+                    /* =========================================
+                       LOGIN SUCCESS
+                       ========================================= */
+
+                    const user =
+                        data.user;
+
+
+                    /* =========================================
+                       SAVE USER SESSION
+                       ========================================= */
+
+                    localStorage.setItem(
+                        "campusCartUser",
+                        JSON.stringify(user)
+                    );
+
+
+                    localStorage.setItem(
+                        "userId",
+                        user.userId
+                    );
+
+
+                    localStorage.setItem(
+                        "userName",
+                        user.name
+                    );
+
+
+                    localStorage.setItem(
+                        "userEmail",
+                        user.email
+                    );
+
+
+                    /* =========================================
+                       SUCCESS MESSAGE
+                       ========================================= */
+
+                    showMessage(
+                        "Login successful! Welcome, "
+                        + user.name
+                        + " 🎉",
+                        "success"
+                    );
+
+
+                    /* =========================================
+                       REDIRECT TO HOME
+                       ========================================= */
+
+                    setTimeout(
+                        function() {
+
+                            window.location.href =
+                                "index.html";
+
+                        },
+                        700
+                    );
+
+
+                } catch (error) {
+
+                    console.error(
+                        "Login error:",
+                        error
+                    );
+
+
+                    showMessage(
+                        "Cannot connect to CampusCart server. Please start the Java backend.",
+                        "error"
+                    );
+
+
+                } finally {
+
+                    loginButton.disabled =
+                        false;
+
+                    loginButton.textContent =
+                        "Login";
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

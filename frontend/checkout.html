@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout — CampusCart</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================
+           CHECKOUT PAGE
+        ========================= */
+
+        .checkout-page {
+            max-width: 1150px;
+            margin: 40px auto;
+            padding: 0 20px 70px;
+        }
+
+        .checkout-header {
+            margin-bottom: 28px;
+        }
+
+        .checkout-header .eyebrow {
+            color: #2878ff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .checkout-header h1 {
+            margin: 0;
+            font-size: 34px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 0.9fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .checkout-card,
+        .checkout-summary {
+            background: #fff;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .checkout-card h2 {
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .checkout-section {
+            margin-bottom: 28px;
+        }
+
+        .checkout-section h3 {
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+
+        .checkout-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            margin-bottom: 12px;
+            border: 1px solid #d9dfe8;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .checkout-input:focus {
+            border-color: #2878ff;
+            box-shadow: 0 0 0 3px rgba(40,120,255,0.1);
+        }
+
+        /* ADDRESS */
+
+        .address-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .address-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 16px;
+            border: 2px solid #e2e6ec;
+            border-radius: 13px;
+            cursor: pointer;
+            background: #fff;
+            transition: 0.2s;
+        }
+
+        .address-option:hover {
+            border-color: #2878ff;
+            background: #f7faff;
+        }
+
+        .address-option.selected {
+            border-color: #2878ff;
+            background: #f1f7ff;
+        }
+
+        .address-option input {
+            margin-top: 4px;
+            accent-color: #2878ff;
+        }
+
+        .address-icon {
+            font-size: 24px;
+        }
+
+        .address-content strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .address-content span {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .selected-address {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #eef8f1;
+            color: #23753b;
+            font-size: 13px;
+            display: none;
+        }
+
+        /* PAYMENT */
+
+        .payment-box {
+            border: 2px solid #2878ff;
+            background: #f5f9ff;
+            padding: 16px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-box input {
+            accent-color: #2878ff;
+        }
+
+        .payment-box strong {
+            display: block;
+        }
+
+        .payment-box span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* BUTTON */
+
+        .place-order-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 11px;
+            background: #2878ff;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .place-order-btn:hover {
+            background: #1768ef;
+            transform: translateY(-1px);
+        }
+
+        .place-order-btn:disabled {
+            background: #9bbcf5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* SUMMARY */
+
+        .checkout-summary h3 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .summary-note {
+            padding: 12px;
+            background: #f6f7f9;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        /* SUCCESS POPUP */
+
+        .order-success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .order-success-popup {
+            width: 100%;
+            max-width: 470px;
+            background: white;
+            border-radius: 22px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+            animation: popupShow 0.25s ease;
+        }
+
+        @keyframes popupShow {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #e9f8ee;
+            color: #1c9b48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 18px;
+        }
+
+        .order-success-popup h2 {
+            margin: 0 0 8px;
+            font-size: 25px;
+        }
+
+        .success-message {
+            color: #666;
+            margin-bottom: 22px;
+        }
+
+        .success-details {
+            text-align: left;
+            background: #f7f8fa;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 22px;
+        }
+
+        .success-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 8px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .success-row:last-child {
+            border-bottom: none;
+        }
+
+        .success-row span:first-child {
+            color: #666;
+        }
+
+        .success-row span:last-child {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .continue-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: #2878ff;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .continue-btn:hover {
+            background: #1768ef;
+        }
+
+        .error-message {
+            display: none;
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #fff0f0;
+            color: #c62828;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-header h1 {
+                font-size: 28px;
+            }
+
+            .checkout-page {
+                margin-top: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="nav wrap">
+
+        <a class="brand" href="index.html">
+
+            <span class="brand-icon">🎓</span>
+
+            <span>
+                Campus<span>Cart</span>
+                <small>BUY • SELL • CONNECT</small>
+            </span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="checkout-page">
+
+    <div class="checkout-header">
+
+        <p class="eyebrow">
+            SECURE CHECKOUT
+        </p>
+
+        <h1>
+            Complete your order
+        </h1>
+
+    </div>
+
+
+    <div class="checkout-layout">
+
+        <!-- ================= LEFT ================= -->
+
+        <section class="checkout-card">
+
+            <h2>
+                Delivery Details
+            </h2>
+
+
+            <!-- BUYER -->
+
+            <div class="checkout-section">
+
+                <h3>
+                    👤 Your Details
+                </h3>
+
+                <input
+                    id="name"
+                    class="checkout-input"
+                    type="text"
+                    placeholder="Full name"
+                >
+
+                <input
+                    id="phone"
+                    class="checkout-input"
+                    type="tel"
+                    placeholder="10-digit phone number"
+                    maxlength="10"
+                >
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <div class="checkout-section">
+
+                <h3>
+                    📍 Select Campus Delivery Address
+                </h3>
+
+
+                <div class="address-options">
+
+                    <label
+                        class="address-option"
+                        id="addressOption1"
+                    >
+
+                        <input
+                            type="radio"
+                            name="campusAddress"
+                            value="Boat Club, VIT Bibwewadi Campus"
+                            onchange="selectCampusAddress(this)"
+                        >
+
+                        <span class="address-icon">
+                            🏫
+                        </span>
+
+                        <span class="address-content">
+
+                            <strong>
+                                Boat Club
+                            </strong>
+
+                            <span>
+                                Boat Club, VIT Bibwewadi Campus
+                            </span>
+
+                        </span>
+
+                    </label>
+
+
+                    <label
+                        class="address-option"
+                        id="addressOption2"
+                    >
+
+                        <input
+                            type="radio"
+                            name="campusAddress"
+                            value="-2, VIT Bibwewadi Campus"
+                            onchange="selectCampusAddress(this)"
+                        >
+
+                        <span class="address-icon">
+                            🏢
+                        </span>
+
+                        <span class="address-content">
+
+                            <strong>
+                                -2 Campus
+                            </strong>
+
+                            <span>
+                                -2, VIT Bibwewadi Campus
+                            </span>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <div
+                    id="selectedAddress"
+                    class="selected-address"
+                ></div>
+
+
+                <textarea
+                    id="address"
+                    style="display:none;"
+                ></textarea>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="checkout-section">
+
+                <h3>
+                    💵 Payment Method
+                </h3>
+
+                <label class="payment-box">
+
+                    <input
+                        type="radio"
+                        name="pay"
+                        value="COD"
+                        checked
+                    >
+
+                    <span>
+
+                        <strong>
+                            Cash on Delivery
+                        </strong>
+
+                        <span>
+                            Pay when your order is delivered on campus.
+                        </span>
+
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <div
+                id="checkoutError"
+                class="error-message"
+            ></div>
+
+
+            <button
+                id="placeOrderButton"
+                class="place-order-btn"
+                onclick="placeOrderWithAddress()"
+            >
+                🛍️ Place Order
+            </button>
+
+        </section>
+
+
+        <!-- ================= RIGHT ================= -->
+
+        <aside
+            id="checkoutSummary"
+            class="checkout-summary"
+        >
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- ================= SUCCESS POPUP ================= -->
+
+<div
+    id="orderSuccessOverlay"
+    class="order-success-overlay"
+>
+
+    <div class="order-success-popup">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>
+            Order Placed Successfully!
+        </h2>
+
+        <p class="success-message">
+            Your CampusCart order has been placed.
+        </p>
+
+
+        <div class="success-details">
+
+            <div class="success-row">
+
+                <span>
+                    Order ID
+                </span>
+
+                <span id="successOrderId">
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="success-row">
+
+                <span>
+                    Total Amount
+                </span>
+
+                <span id="successAmount">
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="success-row">
+
+                <span>
+                    Payment
+                </span>
+
+                <span>
+                    Cash on Delivery
+                </span>
+
+            </div>
+
+
+            <div class="success-row">
+
+                <span>
+                    Delivery Address
+                </span>
+
+                <span id="successAddress">
+                    -
+                </span>
+
+            </div>
+
+
+            <div class="success-row">
+
+                <span>
+                    Estimated Delivery
+                </span>
+
+                <span id="successDelivery">
+                    3–5 Days
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="continueShopping()"
+        >
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+
+<script>
+
+/* =====================================================
+   CAMPUS ADDRESS
+===================================================== */
+
+function selectCampusAddress(radio) {
+
+    const address = radio.value;
+
+    localStorage.setItem(
+        "campusCartAddress",
+        address
+    );
+
+    document.getElementById("address").value =
+        address;
+
+
+    document
+        .querySelectorAll(".address-option")
+        .forEach(option => {
+
+            option.classList.remove("selected");
+
+        });
+
+
+    radio
+        .closest(".address-option")
+        .classList.add("selected");
+
+
+    const selectedBox =
+        document.getElementById("selectedAddress");
+
+    selectedBox.style.display = "block";
+
+    selectedBox.innerHTML =
+        "✓ Delivery address selected: <strong>" +
+        escapeCheckoutText(address) +
+        "</strong>";
+}
+
+
+/* =====================================================
+   RESTORE ADDRESS
+===================================================== */
+
+function restoreCampusAddress() {
+
+    const savedAddress =
+        localStorage.getItem("campusCartAddress");
+
+    if (!savedAddress) {
+        return;
+    }
+
+
+    const radios =
+        document.querySelectorAll(
+            'input[name="campusAddress"]'
+        );
+
+
+    radios.forEach(radio => {
+
+        if (radio.value === savedAddress) {
+
+            radio.checked = true;
+
+            selectCampusAddress(radio);
+
+        }
+
+    });
+}
+
+
+/* =====================================================
+   ERROR MESSAGE
+===================================================== */
+
+function showCheckoutError(message) {
+
+    const box =
+        document.getElementById("checkoutError");
+
+    box.innerText = message;
+
+    box.style.display = "block";
+}
+
+
+function hideCheckoutError() {
+
+    const box =
+        document.getElementById("checkoutError");
+
+    box.style.display = "none";
+}
+
+
+/* =====================================================
+   PLACE REAL ORDER
+===================================================== */
+
+async function placeOrderWithAddress() {
+
+    hideCheckoutError();
+
+
+    const button =
+        document.getElementById("placeOrderButton");
+
+
+    /* LOGIN CHECK */
+
+    const userId =
+        Number(localStorage.getItem("userId"));
+
+
+    if (!userId) {
+
+        showCheckoutError(
+            "Please login before placing an order."
+        );
+
+        setTimeout(() => {
+
+            window.location.href =
+                "login.html";
+
+        }, 1200);
+
+        return;
+    }
+
+
+    /* BUYER DETAILS */
+
+    const name =
+        document.getElementById("name").value.trim();
+
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+
+    if (!name) {
+
+        showCheckoutError(
+            "Please enter your full name."
+        );
+
+        return;
+    }
+
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+
+        showCheckoutError(
+            "Please enter a valid 10-digit phone number."
+        );
+
+        return;
+    }
+
+
+    /* ADDRESS */
+
+    const selected =
+        document.querySelector(
+            'input[name="campusAddress"]:checked'
+        );
+
+
+    if (!selected) {
+
+        showCheckoutError(
+            "Please select a campus delivery address."
+        );
+
+        return;
+    }
+
+
+    const deliveryAddress =
+        selected.value;
+
+
+    /* CART */
+
+    let cart = [];
+
+    try {
+
+        cart =
+            JSON.parse(
+                localStorage.getItem("campusCart")
+            ) || [];
+
+    } catch (error) {
+
+        cart = [];
+
+    }
+
+
+    if (!cart.length) {
+
+        showCheckoutError(
+            "Your cart is empty."
+        );
+
+        return;
+    }
+
+
+    /*
+     * Convert cart into backend format
+     */
+
+    const items =
+        cart.map(item => {
+
+            return {
+
+                productId:
+                    Number(
+                        item.productId ??
+                        item.id
+                    ),
+
+                quantity:
+                    Number(
+                        item.quantity || 1
+                    )
+
+            };
+
+        });
+
+
+    for (const item of items) {
+
+        if (
+            !item.productId ||
+            item.quantity <= 0
+        ) {
+
+            showCheckoutError(
+                "Invalid product found in cart."
+            );
+
+            return;
+        }
+
+    }
+
+
+    /* DISABLE BUTTON */
+
+    button.disabled = true;
+
+    button.innerText =
+        "Placing Order...";
+
+
+    /* API REQUEST */
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:8080/api/orders",
+                {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        userId:
+                            userId,
+
+                        deliveryAddress:
+                            deliveryAddress,
+
+                        phone:
+                            phone,
+
+                        paymentMethod:
+                            "COD",
+
+                        items:
+                            items
+
+                    })
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message ||
+                "Unable to place order."
+            );
+
+        }
+
+
+        /* SAVE ADDRESS */
+
+        localStorage.setItem(
+            "campusCartAddress",
+            deliveryAddress
+        );
+
+
+        /* CLEAR CART */
+
+        localStorage.removeItem(
+            "campusCart"
+        );
+
+
+        /* SHOW SUCCESS POPUP */
+
+        showOrderSuccess(data);
+
+
+    } catch (error) {
+
+        console.error(
+            "Order error:",
+            error
+        );
+
+
+        showCheckoutError(
+            error.message ||
+            "Something went wrong while placing the order."
+        );
+
+
+        button.disabled = false;
+
+        button.innerText =
+            "🛍️ Place Order";
+
+    }
+
+}
+
+
+/* =====================================================
+   SUCCESS POPUP
+===================================================== */
+
+function showOrderSuccess(data) {
+
+    document.getElementById(
+        "successOrderId"
+    ).innerText =
+        "#" + data.orderId;
+
+
+    document.getElementById(
+        "successAmount"
+    ).innerText =
+        "₹" +
+        Number(
+            data.totalAmount || 0
+        ).toFixed(2);
+
+
+    document.getElementById(
+        "successAddress"
+    ).innerText =
+        data.deliveryAddress ||
+        "-";
+
+
+    document.getElementById(
+        "successDelivery"
+    ).innerText =
+        data.estimatedDelivery ||
+        "3–5 Days";
+
+
+    document.getElementById(
+        "orderSuccessOverlay"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =====================================================
+   CONTINUE SHOPPING
+===================================================== */
+
+function continueShopping() {
+
+    window.location.href =
+        "products.html";
+
+}
+
+
+/* =====================================================
+   BASIC HTML ESCAPE
+===================================================== */
+
+function escapeCheckoutText(text) {
+
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =====================================================
+   AUTO FILL USER DETAILS
+===================================================== */
+
+function restoreUserDetails() {
+
+    const savedName =
+        localStorage.getItem("userName");
+
+    if (savedName) {
+
+        document.getElementById("name").value =
+            savedName;
+
+    }
+
+}
+
+
+/* =====================================================
+   CHECKOUT SUMMARY
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        restoreUserDetails();
+
+        restoreCampusAddress();
+
+        if (
+            typeof renderCheckout ===
+            "function"
+        ) {
+
+            renderCheckout();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

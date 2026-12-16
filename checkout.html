@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - CampusCart</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f7fb;
+            color: #222;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            background: white;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #5b5ce2;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #5b5ce2;
+        }
+
+        /* HEADER */
+
+        .checkout-header {
+            text-align: center;
+            padding: 45px 20px 25px;
+        }
+
+        .checkout-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .checkout-header p {
+            color: #777;
+        }
+
+        /* MAIN */
+
+        .checkout-container {
+            width: 86%;
+            max-width: 1100px;
+            margin: 20px auto 60px;
+
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+        }
+
+        .checkout-box {
+            background: white;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .checkout-box h2 {
+            margin-bottom: 22px;
+            font-size: 21px;
+        }
+
+        /* FORM */
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+
+            width: 100%;
+            padding: 13px;
+
+            border: 1px solid #ddd;
+            border-radius: 10px;
+
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #5b5ce2;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* PAYMENT */
+
+        .payment-option {
+
+            border: 1px solid #ddd;
+            border-radius: 12px;
+
+            padding: 15px;
+            margin-bottom: 12px;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            cursor: pointer;
+        }
+
+        .payment-option:hover {
+            border-color: #5b5ce2;
+        }
+
+        .payment-option input {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* ORDER ITEMS */
+
+        .order-item {
+
+            display: flex;
+            justify-content: space-between;
+
+            padding: 13px 0;
+
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item-name {
+            font-weight: 500;
+        }
+
+        .order-item-quantity {
+            color: #777;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .price {
+            font-weight: bold;
+        }
+
+        /* SUMMARY */
+
+        .summary-row {
+
+            display: flex;
+            justify-content: space-between;
+
+            padding: 12px 0;
+
+            color: #555;
+        }
+
+        .summary-total {
+
+            display: flex;
+            justify-content: space-between;
+
+            border-top: 2px solid #eee;
+
+            margin-top: 10px;
+            padding-top: 18px;
+
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        /* BUTTON */
+
+        .place-order-btn {
+
+            width: 100%;
+
+            margin-top: 25px;
+
+            padding: 15px;
+
+            border: none;
+            border-radius: 12px;
+
+            background: #5b5ce2;
+            color: white;
+
+            font-size: 17px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .place-order-btn:hover {
+            background: #4849c9;
+        }
+
+        .back-cart {
+            display: inline-block;
+            margin-top: 15px;
+
+            text-decoration: none;
+            color: #5b5ce2;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .checkout-header h1 {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            🛒 CampusCart
+        </div>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="products.html">Products</a>
+
+            <a href="sell.html">Sell</a>
+
+            <a href="cart.html">Cart 🛒</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- HEADER -->
+
+    <div class="checkout-header">
+
+        <h1>Checkout 🛍️</h1>
+
+        <p>Complete your order and get your products on campus.</p>
+
+    </div>
+
+
+    <!-- CHECKOUT -->
+
+    <div class="checkout-container">
+
+
+        <!-- LEFT SIDE -->
+
+        <div class="checkout-box">
+
+            <h2>📍 Delivery Information</h2>
+
+
+            <form id="checkoutForm">
+
+
+                <div class="form-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>College Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="student@college.edu"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter 10-digit mobile number"
+                        pattern="[0-9]{10}"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>College Name</label>
+
+                    <input
+                        type="text"
+                        id="college"
+                        placeholder="Enter your college name"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Campus / Hostel Address</label>
+
+                    <textarea
+                        id="address"
+                        placeholder="Enter hostel, building, room number etc."
+                        required></textarea>
+
+                </div>
+
+
+                <h2>💳 Payment Method</h2>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="Cash on Delivery"
+                        checked>
+
+                    <span>💵 Cash on Delivery</span>
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="UPI">
+
+                    <span>📱 UPI</span>
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment"
+                        value="College Wallet">
+
+                    <span>🎓 College Wallet</span>
+
+                </label>
+
+
+                <button
+                    type="submit"
+                    class="place-order-btn">
+
+                    Place Order 🎉
+
+                </button>
+
+
+            </form>
+
+
+            <a href="cart.html" class="back-cart">
+                ← Back to Cart
+            </a>
+
+        </div>
+
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="checkout-box">
+
+            <h2>🛒 Your Order</h2>
+
+            <div id="orderItems"></div>
+
+
+            <div class="summary-row">
+
+                <span>Subtotal</span>
+
+                <span id="subtotal">₹0</span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Campus Delivery</span>
+
+                <span>FREE</span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>Platform Fee</span>
+
+                <span>₹0</span>
+
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>Total</span>
+
+                <span id="total">₹0</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+        let cart =
+            JSON.parse(localStorage.getItem("campusCart")) || [];
+
+
+        function displayOrder() {
+
+            const orderItems =
+                document.getElementById("orderItems");
+
+
+            if (cart.length === 0) {
+
+                orderItems.innerHTML = `
+                    <p style="color:#777;">
+                        Your cart is empty.
+                    </p>
+                `;
+
+                return;
+            }
+
+
+            let subtotal = 0;
+
+            orderItems.innerHTML = "";
+
+
+            cart.forEach(product => {
+
+                const itemTotal =
+                    product.price * product.quantity;
+
+                subtotal += itemTotal;
+
+
+                orderItems.innerHTML += `
+
+                    <div class="order-item">
+
+                        <div>
+
+                            <div class="order-item-name">
+                                ${product.name}
+                            </div>
+
+                            <div class="order-item-quantity">
+                                Quantity: ${product.quantity}
+                            </div>
+
+                        </div>
+
+                        <div class="price">
+                            ₹${itemTotal}
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            document.getElementById("subtotal")
+                .textContent = "₹" + subtotal;
+
+
+            document.getElementById("total")
+                .textContent = "₹" + subtotal;
+
+        }
+
+
+
+        document.getElementById("checkoutForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+
+                if (cart.length === 0) {
+
+                    alert("Your cart is empty! 🛒");
+
+                    window.location.href = "products.html";
+
+                    return;
+                }
+
+
+                const payment =
+                    document.querySelector(
+                        'input[name="payment"]:checked'
+                    ).value;
+
+
+                const orderId =
+                    "CC" +
+                    Math.floor(
+                        100000 + Math.random() * 900000
+                    );
+
+
+                alert(
+                    "🎉 Order Placed Successfully!\n\n" +
+
+                    "Order ID: " + orderId + "\n" +
+
+                    "Payment: " + payment + "\n\n" +
+
+                    "Thank you for shopping with CampusCart!"
+                );
+
+
+                localStorage.removeItem("campusCart");
+
+
+                window.location.href =
+                    "index.html";
+
+            });
+
+
+        displayOrder();
+
+    </script>
+
+</body>
+
+</html>
