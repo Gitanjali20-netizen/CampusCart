@@ -1,0 +1,14 @@
+/CampusCart/
+node_modules/
+.env
+.env.*
+!.env.example
+*.class
+*.jar
+target/
+build/
+dist/
+*.log
+.vscode/
+.DS_Store
+Thumbs.db
